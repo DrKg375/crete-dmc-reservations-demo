@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# This repository must never contain real operational data
+data.json
+*.xlsx
+*.xls
+make_demo_data.js

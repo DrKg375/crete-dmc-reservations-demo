@@ -1,0 +1,3992 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate-light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservations Console 2026 · Crete DMC</title>
+<!-- Typography: Cormorant Garamond (display serif) + Inter (UI sans) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Inlined PWA Manifest Link -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#171613">
+<style>
+/* LEAFLET_CSS_PLACEHOLDER */
+
+/* ============================================================
+   CRETE DMC · RESERVATIONS CONSOLE
+   Design system — "Warm Stone & Bronze"
+   Warm neutral canvas, ink chrome, single bronze accent,
+   hairline borders, near-flat surfaces, restrained sharp radii.
+   ============================================================ */
+
+:root {
+  /* Type */
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Radii — deliberately tight. Luxury reads as sharp, not bubbly. */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 320ms;
+  --dur-4: 460ms;
+  --dur-5: 640ms;
+  --transition-smooth: color var(--dur-2) var(--ease-out),
+                       background-color var(--dur-2) var(--ease-out),
+                       border-color var(--dur-2) var(--ease-out),
+                       box-shadow var(--dur-2) var(--ease-out),
+                       transform var(--dur-2) var(--ease-out),
+                       opacity var(--dur-2) var(--ease-out);
+}
+
+/* ---------- Light: warm stone ---------- */
+html[data-theme="slate-light"] {
+  --bg: #faf8f5;
+  --canvas-deep: #f2eee7;
+  --card: #ffffff;
+  --border: #e4dfd7;
+  --border-strong: #d3ccc0;
+  --text: #171613;
+  --text-2: #3d3833;
+  --text-muted: #7a7368;
+  --text-faint: #a79e92;
+
+  --accent: #8a6a3e;
+  --accent-dark: #6f5430;
+  --accent-light: #f6f1e8;
+  --accent-line: #d9c9ae;
+
+  --success: #4a6b4f;
+  --success-light: #eef2ec;
+  --warn: #a8762a;
+  --warn-light: #fbf3e3;
+  --danger: #9c4133;
+  --danger-light: #faedea;
+  --info: #3f5a6b;
+  --info-light: #edf1f4;
+
+  --sidebar-bg: #171613;
+  --sidebar-text: #a09889;
+  --sidebar-hover: #232019;
+  --sidebar-active: #f6f1e8;
+  --sidebar-active-text: #ffffff;
+  --sidebar-rule: #2c281f;
+
+  --input-bg: #ffffff;
+  --tag-bg: #f4f1ec;
+  --overlay: rgba(23, 22, 19, 0.34);
+
+  --shadow-xs: 0 1px 1px rgba(23, 22, 19, 0.03);
+  --shadow-sm: 0 1px 2px rgba(23, 22, 19, 0.05);
+  --shadow-md: 0 2px 8px -2px rgba(23, 22, 19, 0.07), 0 1px 2px rgba(23, 22, 19, 0.03);
+  --shadow-lg: 0 12px 32px -10px rgba(23, 22, 19, 0.13), 0 2px 6px -2px rgba(23, 22, 19, 0.05);
+  --shadow-xl: 0 28px 68px -20px rgba(23, 22, 19, 0.22), 0 4px 12px -4px rgba(23, 22, 19, 0.07);
+  --ring: 0 0 0 3px rgba(138, 106, 62, 0.14);
+}
+
+/* ---------- Dark: warm ink, never blue-black ---------- */
+html[data-theme="slate-dark"] {
+  --bg: #14120f;
+  --canvas-deep: #100e0c;
+  --card: #1c1a16;
+  --border: #302b24;
+  --border-strong: #40392f;
+  --text: #f2eee7;
+  --text-2: #d8d1c5;
+  --text-muted: #9a9284;
+  --text-faint: #6f6759;
+
+  --accent: #c39a5f;
+  --accent-dark: #d9b57e;
+  --accent-light: #241e15;
+  --accent-line: #4a3b25;
+
+  --success: #86a888;
+  --success-light: #1a231b;
+  --warn: #d3a55e;
+  --warn-light: #2a2013;
+  --danger: #cf8474;
+  --danger-light: #2b1a16;
+  --info: #8aa7b8;
+  --info-light: #171f24;
+
+  --sidebar-bg: #0f0d0b;
+  --sidebar-text: #8b8375;
+  --sidebar-hover: #1a1713;
+  --sidebar-active: #241e15;
+  --sidebar-active-text: #ffffff;
+  --sidebar-rule: #241f18;
+
+  --input-bg: #201d18;
+  --tag-bg: #23201b;
+  --overlay: rgba(8, 7, 6, 0.62);
+
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 2px 10px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 14px 36px -10px rgba(0, 0, 0, 0.62);
+  --shadow-xl: 0 30px 72px -20px rgba(0, 0, 0, 0.74);
+  --ring: 0 0 0 3px rgba(195, 154, 95, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Tabular figures everywhere — non-negotiable in a numbers console. */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv05' 1, 'ss01' 1;
+  transition: background-color var(--dur-4) var(--ease-out), color var(--dur-4) var(--ease-out);
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; font-variant-numeric: inherit; color: inherit; }
+
+/* ---------- Typographic scale ---------- */
+h1, h2, h3, h4, h5 { font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+
+/* Page title: light serif at scale. This single change carries most of the
+   "expensive" feeling — a 300-weight Garamond against dense sans data. */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.page-head .titles { min-width: 0; }
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+}
+h1.display, h2.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+h2.display.sm { font-size: 27px; }
+.page-head .sub { color: var(--text-muted); font-size: 13.5px; margin-top: 8px; max-width: 62ch; }
+
+/* Hairline rule used as a section divider, echoing print layout */
+.rule { height: 1px; background: var(--border); border: 0; margin: 28px 0; }
+.rule.short { width: 44px; height: 2px; background: var(--accent); margin: 14px 0 0; }
+
+/* ============================================================
+   ICON SYSTEM — 1.5px stroke, currentColor, optical 18px grid
+   ============================================================ */
+.ic {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+.ic.xs { width: 13px; height: 13px; stroke-width: 1.7; }
+.ic.sm { width: 15px; height: 15px; stroke-width: 1.6; }
+.ic.lg { width: 22px; height: 22px; stroke-width: 1.35; }
+.ic.xl { width: 30px; height: 30px; stroke-width: 1.1; }
+#icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ============================================================
+   APPLICATION SHELL
+   ============================================================ */
+#app-container { display: grid; grid-template-columns: 254px 1fr; width: 100%; height: 100vh; }
+@media (max-width: 1100px) { #app-container { grid-template-columns: 68px 1fr; } }
+
+/* ---------- Sidebar ---------- */
+#sidebar {
+  background: var(--sidebar-bg);
+  display: flex; flex-direction: column;
+  padding: 22px 12px 16px;
+  z-index: 10;
+  position: relative;
+}
+/* Warm inner edge instead of a hard border */
+#sidebar::after {
+  content: ''; position: absolute; inset: 0 0 0 auto; width: 1px;
+  background: linear-gradient(180deg, rgba(217,201,174,.16), rgba(217,201,174,.05) 40%, transparent);
+}
+
+#sidebar .brand {
+  display: flex; align-items: center; gap: 11px;
+  margin: 4px 0 26px; padding: 0 10px;
+}
+/* Monogram mark: bronze hairline square, not a candy gradient */
+#sidebar .brand .logo {
+  width: 26px; height: 26px; flex-shrink: 0;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-xs);
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+  color: #e8dcc6;
+  background: rgba(217, 201, 174, 0.05);
+  transition: border-color var(--dur-3) var(--ease-out), background-color var(--dur-3) var(--ease-out);
+}
+#sidebar .brand:hover .logo { border-color: #c9b48f; background: rgba(217, 201, 174, 0.1); }
+#sidebar .brand .title {
+  display: flex; flex-direction: column; min-width: 0;
+  font-size: 12.5px; font-weight: 600; color: #f4efe6;
+  letter-spacing: 0.01em; white-space: nowrap;
+}
+#sidebar .brand .title small {
+  font-size: 9.5px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.15em; color: #857c6c; margin-top: 2px;
+}
+
+#sidebar .nav-label {
+  font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.17em;
+  color: #6b6355; padding: 0 12px; margin: 4px 0 8px;
+}
+#sidebar nav { display: flex; flex-direction: column; gap: 1px; flex: 1; }
+#sidebar nav a {
+  position: relative;
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 12px;
+  color: var(--sidebar-text); text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-weight: 450; font-size: 13px; letter-spacing: 0.002em;
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+}
+/* Animated bronze indicator rule — grows from centre on activation */
+#sidebar nav a::before {
+  content: ''; position: absolute; left: 0; top: 50%;
+  width: 2px; height: 0;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+  transform: translateY(-50%);
+  transition: height var(--dur-3) var(--ease-out);
+}
+#sidebar nav a:hover { background: var(--sidebar-hover); color: #e8e2d6; }
+#sidebar nav a:hover .ic { transform: translateX(1px); }
+#sidebar nav a .ic { transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-out); opacity: 0.72; }
+#sidebar nav a.active { background: var(--sidebar-hover); color: #fdfbf7; font-weight: 500; }
+#sidebar nav a.active::before { height: 17px; }
+#sidebar nav a.active .ic { opacity: 1; color: var(--accent-line); }
+
+#sidebar .side-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--sidebar-rule); display: flex; flex-direction: column; gap: 2px; }
+#sidebar .side-foot a {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 12px; border-radius: var(--radius-sm);
+  color: var(--sidebar-text); font-size: 12.5px; font-weight: 450;
+  text-decoration: none; cursor: pointer;
+  transition: var(--transition-smooth);
+}
+#sidebar .side-foot a:hover { background: var(--sidebar-hover); color: #e8e2d6; }
+#sidebar .side-foot a.on { color: var(--accent-line); }
+
+/* Theme toggle: a real switch, not a raw checkbox */
+.theme-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; color: var(--sidebar-text); font-size: 12.5px; }
+.theme-row .lbl { display: flex; align-items: center; gap: 11px; }
+.switch { position: relative; width: 32px; height: 18px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+.switch .track {
+  position: absolute; inset: 0; border-radius: 99px;
+  background: #2a251d; border: 1px solid #3a3328;
+  transition: background-color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out);
+}
+.switch .knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #7d7565;
+  transition: transform var(--dur-3) var(--ease-soft), background-color var(--dur-3) var(--ease-out);
+}
+.switch input:checked ~ .track { background: var(--accent); border-color: var(--accent); }
+.switch input:checked ~ .knob { transform: translateX(14px); background: #fdfbf7; }
+.switch input:focus-visible ~ .track { box-shadow: var(--ring); }
+
+@media (max-width: 1100px) {
+  #sidebar { padding: 22px 8px 14px; }
+  #sidebar .brand { justify-content: center; padding: 0; }
+  #sidebar .brand .title, #sidebar .nav-label, #sidebar nav a > span, #sidebar .side-foot a > span, .theme-row .lbl span { display: none; }
+  #sidebar nav a, #sidebar .side-foot a { justify-content: center; padding: 11px; }
+  .theme-row { justify-content: center; }
+}
+
+/* ---------- Main area & header ---------- */
+#main-area { display: flex; flex-direction: column; height: 100vh; overflow: hidden; min-width: 0; }
+
+#header {
+  height: 61px; flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; gap: 20px;
+  z-index: 9;
+}
+#header .search-box { position: relative; width: min(420px, 42vw); }
+#header .search-box input {
+  width: 100%; background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 8px 34px 8px 34px;
+  border-radius: var(--radius-md);
+  font-size: 13px; color: var(--text);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+#header .search-box input::placeholder { color: var(--text-faint); }
+#header .search-box input:focus { border-color: var(--accent-line); background: var(--card); box-shadow: var(--ring); }
+#header .search-box .search-icon {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  color: var(--text-faint); pointer-events: none;
+  display: flex; transition: color var(--dur-2) var(--ease-out);
+}
+#header .search-box input:focus ~ .search-icon { color: var(--accent); }
+#header .search-box .clear-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text-faint);
+  cursor: pointer; display: none; padding: 3px; border-radius: var(--radius-xs);
+  transition: var(--transition-smooth);
+}
+#header .search-box .clear-btn:hover { color: var(--text); background: var(--tag-bg); }
+#header .actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+@media (max-width: 760px) { #header .actions .hide-sm { display: none; } }
+
+/* ---------- Buttons ---------- */
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--card); color: var(--text-2);
+  padding: 7px 11px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 12.5px; font-weight: 500; letter-spacing: 0.004em;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+  /* magnetic hover offsets, driven from JS pointer tracking */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+.icon-btn .ic { opacity: 0.7; transition: opacity var(--dur-2) var(--ease-out); }
+.icon-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--tag-bg); box-shadow: var(--shadow-sm); }
+.icon-btn:hover .ic { opacity: 1; }
+.icon-btn:active { transform: translate(var(--mx, 0px), calc(var(--my, 0px) + 1px)); box-shadow: none; }
+.icon-btn:focus-visible { outline: none; border-color: var(--accent-line); box-shadow: var(--ring); }
+.icon-btn.active,
+.icon-btn.primary {
+  background: var(--accent); border-color: var(--accent);
+  color: #fffdf9; box-shadow: var(--shadow-sm);
+}
+.icon-btn.active .ic, .icon-btn.primary .ic { opacity: 0.95; }
+.icon-btn.active:hover, .icon-btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fffdf9; }
+.icon-btn.ghost { background: transparent; border-color: transparent; }
+.icon-btn.ghost:hover { background: var(--tag-bg); border-color: var(--border); }
+.icon-btn.sq { padding: 7px; }
+.icon-btn kbd {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  padding: 1px 5px; border: 1px solid var(--border); border-radius: var(--radius-xs);
+  background: var(--bg); color: var(--text-muted); letter-spacing: 0.03em;
+}
+
+/* ---------- Viewport ---------- */
+#viewport { flex: 1; overflow-y: auto; padding: 30px 30px 72px; outline: none; scroll-behavior: smooth; }
+#viewport > * { max-width: 1560px; }
+@media (max-width: 760px) { #viewport { padding: 22px 18px 56px; } }
+
+/* ============================================================
+   KPI CARDS — editorial stat blocks
+   ============================================================ */
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 1px; margin-bottom: 30px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.kpi-card {
+  background: var(--card);
+  padding: 20px 20px 18px;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background-color var(--dur-3) var(--ease-out);
+}
+/* Bronze wipe rising from the base on hover — replaces the lift-and-glow */
+.kpi-card::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-4) var(--ease-out);
+}
+.kpi-card:hover { background: color-mix(in srgb, var(--accent-light) 62%, var(--card)); }
+.kpi-card:hover::after { transform: scaleX(1); }
+.kpi-card .badge {
+  position: absolute; top: 18px; right: 18px;
+  padding: 2px 7px; border-radius: var(--radius-xs);
+  font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em;
+  border: 1px solid currentColor;
+}
+.kpi-card .label { font-size: 9.5px; color: var(--text-faint); font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+.kpi-card .value {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 300; line-height: 1;
+  color: var(--text); margin-top: 14px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.kpi-card .subtext { font-size: 11.5px; color: var(--text-muted); margin-top: 9px; line-height: 1.4; }
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+.panel.flush { padding: 0; overflow: hidden; }
+.panel.quiet { background: transparent; border-style: dashed; }
+.panel-title {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-faint);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 9px;
+  padding-bottom: 11px; border-bottom: 1px solid var(--border);
+}
+.panel-title .ic { opacity: 0.75; }
+.panel-title .count { margin-left: auto; font-size: 10px; letter-spacing: 0.1em; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+/* Operator-coded panels keep a colour rule instead of a chunky 4px top border */
+.panel.op-coded { border-top-width: 1px; position: relative; overflow: hidden; }
+.panel.op-coded::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--op-color, var(--accent)); }
+.dot-mark { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ============================================================
+   GAUGES & RINGS
+   ============================================================ */
+.utilization-gauge { display: flex; align-items: center; gap: 16px; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+.utilization-gauge:last-child { border-bottom: none; }
+.utilization-gauge .title-label { width: 168px; font-size: 12.5px; font-weight: 450; color: var(--text-2); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.utilization-gauge .track { flex: 1; height: 5px; background: var(--tag-bg); border-radius: 99px; overflow: hidden; position: relative; min-width: 60px; }
+.utilization-gauge .fill {
+  height: 100%; border-radius: 99px;
+  width: 0;
+  transition: width var(--dur-5) var(--ease-out);
+}
+.utilization-gauge .value-label { width: 52px; text-align: right; font-size: 13px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.utilization-gauge:hover .title-label { color: var(--text); }
+
+.progress-ring { position: relative; width: 44px; height: 44px; }
+.progress-ring svg { transform: rotate(-90deg); width: 44px; height: 44px; }
+.progress-ring circle { fill: transparent; stroke-width: 2; }
+.progress-ring circle.bg { stroke: var(--border); }
+.progress-ring circle.bar { stroke: var(--accent); stroke-dasharray: 131.9; stroke-dashoffset: 131.9; transition: stroke-dashoffset var(--dur-5) var(--ease-out); stroke-linecap: round; }
+
+/* ============================================================
+   CHIPS
+   ============================================================ */
+.favorites-bar { display: flex; gap: 7px; flex-wrap: wrap; }
+.fav-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--card); border: 1px solid var(--border);
+  font-size: 12.5px; font-weight: 450; color: var(--text-2);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.fav-chip .ic { opacity: 0.6; transition: opacity var(--dur-2) var(--ease-out); }
+.fav-chip:hover { border-color: var(--accent-line); color: var(--text); background: var(--accent-light); }
+.fav-chip:hover .ic { opacity: 1; color: var(--accent); }
+.fav-chip.active { background: var(--accent); border-color: var(--accent); color: #fffdf9; font-weight: 500; }
+.fav-chip.active .ic { opacity: 1; }
+.fav-chip .remove {
+  margin-left: 3px; cursor: pointer; color: var(--text-faint);
+  border-radius: var(--radius-xs); width: 16px; height: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: var(--transition-smooth);
+}
+.fav-chip .remove:hover { background: var(--danger-light); color: var(--danger); }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  margin-bottom: 22px;
+  max-height: 72vh; overflow: auto;
+}
+.panel .table-container { border: none; border-radius: 0; margin-bottom: 0; }
+.custom-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; text-align: left; }
+.custom-table th {
+  background: var(--card); color: var(--text-faint);
+  font-weight: 600; text-transform: uppercase;
+  font-size: 9.5px; letter-spacing: 0.15em;
+  padding: 13px 16px; white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 5;
+}
+.custom-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  color: var(--text-2); vertical-align: middle;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.custom-table td b { font-weight: 550; color: var(--text); }
+.custom-table tbody tr { transition: background-color var(--dur-1) var(--ease-out); }
+.custom-table tbody tr:hover td { background: color-mix(in srgb, var(--accent-light) 60%, transparent); }
+.custom-table tbody tr:last-child td { border-bottom: none; }
+.custom-table td.num, .custom-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   BADGES — squared, hairline, uppercase micro-type
+   ============================================================ */
+.badge-ui {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 9.5px; font-weight: 600;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  line-height: 1.35;
+  text-transform: uppercase; letter-spacing: 0.09em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.badge-ui.allotment { background: var(--accent-light); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.badge-ui.guarantee { background: var(--warn-light); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+.badge-ui.not-in-contract { background: var(--danger-light); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 24%, transparent); }
+.badge-ui.available { background: var(--success-light); color: var(--success); border-color: color-mix(in srgb, var(--success) 24%, transparent); }
+.badge-ui.neutral { background: var(--tag-bg); color: var(--text-muted); border-color: var(--border); }
+
+/* ============================================================
+   SIDE DRAWER
+   ============================================================ */
+.side-drawer {
+  position: fixed; inset: 0;
+  background: var(--overlay);
+  display: flex; justify-content: flex-end;
+  z-index: 100; opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out), backdrop-filter var(--dur-4) var(--ease-out);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+}
+.side-drawer.open { opacity: 1; pointer-events: auto; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.side-drawer-content {
+  width: min(520px, 94vw); height: 100%;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-xl);
+  padding: 26px 26px 40px;
+  display: flex; flex-direction: column;
+  transform: translateX(102%);
+  transition: transform var(--dur-4) var(--ease-soft);
+  overflow-y: auto;
+}
+.side-drawer.open .side-drawer-content { transform: translateX(0); }
+/* Drawer contents cascade in behind the panel edge */
+.side-drawer.open .side-drawer-content > * { animation: drawerIn var(--dur-4) var(--ease-out) backwards; }
+.side-drawer.open .side-drawer-content > *:nth-child(1) { animation-delay: 90ms; }
+.side-drawer.open .side-drawer-content > *:nth-child(2) { animation-delay: 140ms; }
+.side-drawer.open .side-drawer-content > *:nth-child(3) { animation-delay: 185ms; }
+.side-drawer.open .side-drawer-content > *:nth-child(4) { animation-delay: 225ms; }
+.side-drawer.open .side-drawer-content > *:nth-child(n+5) { animation-delay: 260ms; }
+@keyframes drawerIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.side-drawer .close-btn {
+  width: 30px; height: 30px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text-muted); cursor: pointer;
+  display: grid; place-items: center;
+  transition: var(--transition-smooth);
+}
+.side-drawer .close-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--tag-bg); transform: rotate(90deg); }
+
+/* ============================================================
+   ALLOTMENT MATRIX — with row/column crosshair
+   ============================================================ */
+.matrix-container {
+  overflow: auto; max-height: 68vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.matrix-table { border-collapse: separate; border-spacing: 0; font-size: 12.5px; width: 100%; }
+.matrix-table th {
+  background: var(--card); font-weight: 600;
+  font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 12px 8px; text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 5;
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+.matrix-table .hname {
+  position: sticky; left: 0; z-index: 4;
+  background: var(--card); text-align: left;
+  font-weight: 450; cursor: pointer;
+  border-right: 1px solid var(--border);
+  padding: 11px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.matrix-table thead .hname { z-index: 6; }
+.matrix-table .hname b { font-weight: 550; }
+.matrix-table .hname:hover b { color: var(--accent); }
+.matrix-table td.cell {
+  text-align: center; font-weight: 500; cursor: pointer;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  padding: 11px 8px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.matrix-table td.cell.zero { color: var(--text-faint); opacity: 0.4; font-weight: 400; }
+.matrix-table td.cell.total { font-weight: 600; background: var(--tag-bg); }
+.matrix-table td.cell.warn { color: var(--warn); font-weight: 600; }
+/* Crosshair: JS marks the hovered row and column */
+.matrix-table tbody tr.xrow > td { background: color-mix(in srgb, var(--accent-light) 55%, transparent); }
+.matrix-table tbody tr.xrow > .hname { background: color-mix(in srgb, var(--accent-light) 82%, var(--card)); }
+.matrix-table td.xcol { background: color-mix(in srgb, var(--accent-light) 55%, transparent); }
+.matrix-table th.xcol { color: var(--accent); background: color-mix(in srgb, var(--accent-light) 82%, var(--card)); }
+.matrix-table td.cell.xcell { box-shadow: inset 0 0 0 1px var(--accent-line); }
+.matrix-table tfoot td {
+  position: sticky; bottom: 0; background: var(--canvas-deep);
+  font-weight: 600; border-top: 1px solid var(--border-strong);
+  padding: 11px 8px; z-index: 4; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.matrix-table tfoot .hname {
+  z-index: 5; background: var(--canvas-deep); text-align: left;
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-faint);
+}
+
+/* ============================================================
+   TOOLBARS & FORM CONTROLS
+   ============================================================ */
+.controls-bar {
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: flex-end;
+  gap: 14px; margin-bottom: 22px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.toolbar-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+.form-select, .form-input {
+  border: 1px solid var(--border);
+  background: var(--input-bg); color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 7px 11px; font-size: 12.5px;
+  outline: none;
+  transition: var(--transition-smooth);
+  max-width: 100%;
+}
+.form-select { padding-right: 26px; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.form-input::placeholder { color: var(--text-faint); }
+.form-select:hover, .form-input:hover { border-color: var(--border-strong); }
+.form-select:focus, .form-input:focus { border-color: var(--accent-line); box-shadow: var(--ring); }
+.f-label { display: block; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-faint); margin-bottom: 6px; }
+
+/* ---------- Segmented control with a sliding indicator ---------- */
+.segmented-control {
+  display: inline-flex; position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--tag-bg);
+  padding: 2px;
+}
+.segmented-control button {
+  position: relative; z-index: 1;
+  border: none; background: none; color: var(--text-muted);
+  padding: 6px 13px;
+  font-weight: 500; font-size: 12px; letter-spacing: 0.004em;
+  cursor: pointer; white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.segmented-control button:hover { color: var(--text); }
+.segmented-control button.active { color: var(--text); font-weight: 550; }
+.segmented-control .seg-glide {
+  position: absolute; top: 2px; bottom: 2px; left: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+  z-index: 0;
+  opacity: 0;
+  transition: transform var(--dur-3) var(--ease-soft), width var(--dur-3) var(--ease-soft), opacity var(--dur-2) var(--ease-out);
+  pointer-events: none;
+}
+.segmented-control .seg-glide.ready { opacity: 1; }
+
+/* ---------- Modal ---------- */
+.studio-overlay { position: fixed; inset: 0; background: var(--overlay); display: flex; align-items: center; justify-content: center; z-index: 110; opacity: 0; pointer-events: none; transition: opacity var(--dur-3) var(--ease-out); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.studio-overlay.open { opacity: 1; pointer-events: auto; }
+.studio-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); width: min(480px, 92vw); padding: 26px; transform: translateY(12px) scale(0.985); transition: transform var(--dur-4) var(--ease-soft); }
+.studio-overlay.open .studio-box { transform: none; }
+
+/* ---------- Sync status ---------- */
+.sync-badge {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.11em;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: var(--transition-smooth);
+}
+.sync-badge .indicator {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--success); flex-shrink: 0;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 55%, transparent);
+  animation: pulseDot 3.4s var(--ease-in-out) infinite;
+}
+.sync-badge.pending { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 32%, transparent); background: var(--warn-light); }
+.sync-badge.pending .indicator { background: var(--warn); animation-duration: 1.2s; }
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent); }
+  50%      { box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 0%, transparent); }
+}
+
+/* ============================================================
+   FLIGHT ROTATIONS TIMELINE
+   ============================================================ */
+.timeline-container { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: auto; background: var(--card); max-height: 62vh; }
+.panel .timeline-container { border-radius: var(--radius-sm); }
+.timeline-table { border-collapse: separate; border-spacing: 0; font-size: 10.5px; width: 100%; }
+.timeline-table th, .timeline-table td {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  text-align: center; height: 27px;
+}
+.timeline-table .pl-label {
+  position: sticky; left: 0; z-index: 4;
+  background: var(--card); text-align: left;
+  padding: 4px 14px; font-weight: 450; font-size: 11.5px;
+  white-space: nowrap; color: var(--text-2);
+  border-right: 1px solid var(--border-strong);
+  min-width: 168px;
+}
+.timeline-table .pl-label b { font-weight: 500; }
+.timeline-table tbody tr:hover .pl-label { background: var(--accent-light); color: var(--text); }
+.timeline-table tbody tr:hover td { background: color-mix(in srgb, var(--accent-light) 45%, transparent); }
+.timeline-table thead th { position: sticky; top: 0; z-index: 5; background: var(--card); color: var(--text-faint); font-weight: 600; }
+.timeline-table thead .pl-label { z-index: 6; }
+.timeline-table .mh-span {
+  font-weight: 600; color: var(--accent);
+  padding: 6px 8px; text-transform: uppercase;
+  font-size: 9.5px; letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--border);
+}
+.timeline-table .dnum { font-weight: 500; color: var(--text-muted); min-width: 23px; width: 23px; font-variant-numeric: tabular-nums; }
+.timeline-table .dwd { color: var(--text-faint); font-size: 8.5px; min-width: 23px; text-transform: uppercase; letter-spacing: 0.06em; }
+.timeline-table td.we-cell { background: color-mix(in srgb, var(--canvas-deep) 62%, transparent); }
+.timeline-table .arr-pill {
+  font-weight: 600; color: #fffdf9;
+  border-radius: var(--radius-xs);
+  display: block; height: 19px; line-height: 19px; font-size: 9px;
+  margin: 0 1px;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-2) var(--ease-out), filter var(--dur-2) var(--ease-out);
+}
+.timeline-table td:hover .arr-pill { transform: scale(1.14); filter: brightness(1.1); position: relative; z-index: 3; }
+
+/* ============================================================
+   DESK TOOLS
+   ============================================================ */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(318px, 1fr)); gap: 20px; align-items: start; }
+.tool-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px;
+  transition: var(--transition-smooth);
+}
+.tool-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.tool-card h4 {
+  display: flex; align-items: center; gap: 9px;
+  font-family: var(--font-display); font-size: 19px; font-weight: 400;
+  color: var(--text); margin-bottom: 8px; letter-spacing: 0;
+}
+.tool-card h4 .ic { color: var(--accent); opacity: 0.85; }
+.tool-card .desc { font-size: 12px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+.tool-card .t-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+.tool-card .f-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+.tool-card label { font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-faint); }
+.tool-card .output-val {
+  background: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  font-family: var(--font-display); font-size: 19px; font-weight: 400;
+  margin-top: 16px; color: var(--text);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+.tool-card .output-val.flash { animation: flashOut var(--dur-5) var(--ease-out); }
+@keyframes flashOut {
+  0% { background: color-mix(in srgb, var(--accent) 20%, var(--accent-light)); }
+  100% { background: var(--accent-light); }
+}
+.tool-card textarea { width: 100%; height: 80px; padding: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: var(--radius-md); font-size: 12.5px; font-family: var(--font-mono); outline: none; margin-bottom: 8px; resize: vertical; }
+.tool-card textarea:focus { border-color: var(--accent-line); box-shadow: var(--ring); }
+
+/* ============================================================
+   SEAT CALENDAR
+   ============================================================ */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-dow {
+  text-align: center; padding: 7px 0;
+  font-size: 9px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-faint);
+}
+.cal-cell {
+  position: relative; min-height: 74px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 9px; cursor: pointer;
+  display: flex; flex-direction: column;
+  background: var(--card);
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+.cal-cell.empty { border: none; background: transparent !important; cursor: default; }
+.cal-cell:not(.empty):hover { border-color: var(--accent-line); box-shadow: var(--shadow-md); transform: translateY(-2px); z-index: 2; }
+.cal-cell.active { border-color: var(--accent); box-shadow: var(--ring), var(--shadow-md); }
+.cal-cell .day-num { font-size: 11px; font-weight: 550; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.cal-cell .seat-ct {
+  font-family: var(--font-display); font-size: 24px; font-weight: 400;
+  margin-top: auto; line-height: 1; color: var(--text);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.cal-cell .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 6px; }
+.cal-cell .dot { width: 5px; height: 5px; border-radius: 50%; }
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+.cmdk-overlay {
+  position: fixed; inset: 0;
+  background: var(--overlay);
+  display: none; justify-content: center; align-items: flex-start;
+  z-index: 150;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.cmdk-overlay.open { display: flex; }
+.cmdk-overlay.shown { opacity: 1; }
+.cmdk-dialog {
+  margin-top: 11vh; width: min(620px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  transform: translateY(-14px) scale(0.98);
+  transition: transform var(--dur-4) var(--ease-soft);
+}
+.cmdk-overlay.shown .cmdk-dialog { transform: none; }
+.cmdk-input-bar { display: flex; align-items: center; padding: 15px 18px; border-bottom: 1px solid var(--border); gap: 12px; }
+.cmdk-input-bar > .ic { color: var(--text-faint); }
+.cmdk-input-bar input { flex: 1; border: none; background: none; color: var(--text); outline: none; font-size: 15px; min-width: 0; }
+.cmdk-input-bar input::placeholder { color: var(--text-faint); }
+.cmdk-input-bar kbd { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; padding: 3px 6px; border: 1px solid var(--border); border-radius: var(--radius-xs); background: var(--bg); color: var(--text-faint); }
+.cmdk-list { max-height: 352px; overflow-y: auto; padding: 7px; }
+.cmdk-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 11px; border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.cmdk-item:hover, .cmdk-item.selected { background: var(--accent-light); }
+.cmdk-item.selected .icon { border-color: var(--accent-line); color: var(--accent); }
+.cmdk-item .icon {
+  width: 30px; height: 30px; border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg); color: var(--text-muted);
+  display: grid; place-items: center; flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+.cmdk-item .name { font-weight: 500; font-size: 13.5px; color: var(--text); }
+.cmdk-item .meta { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+.cmdk-item .type { margin-left: auto; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.13em; color: var(--text-faint); }
+
+/* ============================================================
+   CUSTOMIZE MODE
+   ============================================================ */
+body.customizing .dblock { outline: 1px dashed var(--accent-line); outline-offset: 5px; border-radius: var(--radius-sm); }
+.dblock-overlay { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 4%, transparent); display: none; z-index: 5; pointer-events: none; }
+body.customizing .dblock-overlay { display: block; }
+
+/* ============================================================
+   SCROLLBARS
+   ============================================================ */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ============================================================
+   HOTEL & OPERATOR CARD GRIDS
+   (previously referenced by the JS but never defined —
+    the Directory and Operators views rendered unstyled)
+   ============================================================ */
+.dirgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.hcard {
+  position: relative;
+  background: var(--card);
+  padding: 17px 18px 16px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 7px;
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+.hcard::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.hcard:hover { background: color-mix(in srgb, var(--accent-light) 55%, var(--card)); }
+.hcard:hover::before { transform: scaleY(1); }
+.hcard.allotin { background: color-mix(in srgb, var(--success-light) 42%, var(--card)); }
+.hcard.allotin:hover { background: color-mix(in srgb, var(--success-light) 78%, var(--card)); }
+.hcard .hn {
+  font-size: 13.5px; font-weight: 550; color: var(--text);
+  line-height: 1.35; display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
+}
+.hcard .meta { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+.hcard .row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+
+.opgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); gap: 16px; }
+.opcard {
+  position: relative; overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: var(--transition-smooth);
+}
+.opcard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--op-color, var(--accent)); opacity: 0.85; }
+.opcard:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.opcard .on2 { font-family: var(--font-display); font-size: 21px; font-weight: 400; color: var(--text); line-height: 1.15; }
+.opcard .mk { font-size: 11.5px; color: var(--text-muted); }
+.opcard .row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+
+/* ---------- Star rating ---------- */
+.stars { display: inline-flex; align-items: center; gap: 1.5px; color: var(--accent); flex-shrink: 0; }
+.stars svg { width: 10.5px; height: 10.5px; }
+.stars .off { color: var(--border-strong); }
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 58px 28px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: color-mix(in srgb, var(--canvas-deep) 40%, transparent);
+}
+.empty-state .ic { color: var(--text-faint); margin-bottom: 14px; }
+.empty-state .es-title { font-family: var(--font-display); font-size: 21px; font-weight: 400; color: var(--text-2); margin-bottom: 6px; }
+
+/* ---------- Import dropzone ---------- */
+.dropzone {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 46px 24px; text-align: center; cursor: pointer;
+  background: color-mix(in srgb, var(--canvas-deep) 45%, transparent);
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+.dropzone .ic { color: var(--text-faint); transition: color var(--dur-2) var(--ease-out), transform var(--dur-3) var(--ease-out); }
+.dropzone .dz-title { font-weight: 500; color: var(--text-2); margin-top: 14px; font-size: 13px; }
+.dropzone .dz-sub { font-size: 11.5px; margin-top: 5px; color: var(--text-faint); }
+.dropzone:hover, .dropzone.over { border-color: var(--accent); background: var(--accent-light); }
+.dropzone:hover .ic, .dropzone.over .ic { color: var(--accent); transform: translateY(-3px); }
+code { font-family: var(--font-mono); font-size: 0.92em; background: var(--tag-bg); border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 1px 4px; }
+
+/* ---------- Global search results ---------- */
+.sr-group { margin-bottom: 26px; }
+.sr-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.sr-head .t { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-faint); }
+.sr-head .rule-fill { flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- Inline links, copyables, search marks ---------- */
+.linkish { cursor: pointer; color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; transition: var(--transition-smooth); }
+.linkish:hover { color: var(--accent); border-bottom-color: var(--accent-line); }
+.copyable { cursor: pointer; position: relative; transition: var(--transition-smooth); }
+.copyable:hover { color: var(--accent-dark); }
+.copyable.phone { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.copyable.copied::after {
+  content: 'Copied'; position: absolute; left: 50%; bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  background: var(--sidebar-bg); color: #fdfbf7;
+  font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 3px 7px; border-radius: var(--radius-xs); white-space: nowrap;
+  animation: fadeUp var(--dur-3) var(--ease-out);
+}
+mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: inherit; border-radius: 1px; padding: 0 1px; font-weight: 550; }
+
+/* ---------- Map surface ---------- */
+#map-container { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; position: relative; background: var(--canvas-deep); }
+.map-note { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+.pinpoint-banner {
+  display: none; align-items: center; gap: 12px;
+  background: var(--warn-light);
+  border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent);
+  padding: 8px 10px 8px 14px;
+  border-radius: var(--radius-md);
+  animation: fadeUp var(--dur-3) var(--ease-out);
+}
+.pinpoint-banner .pb-text { font-size: 12px; font-weight: 500; color: var(--warn); display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Skeleton shimmer ---------- */
+.skeleton { position: relative; overflow: hidden; background: var(--tag-bg); border-radius: var(--radius-sm); }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--card) 78%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.5s var(--ease-in-out) infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed; bottom: 28px; left: 50%;
+  display: flex; align-items: center; gap: 9px;
+  background: var(--sidebar-bg); color: #f6f2ea;
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(217, 201, 174, 0.18);
+  z-index: 200; font-size: 12.5px; font-weight: 450;
+  box-shadow: var(--shadow-xl);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-soft);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast .ic { color: var(--accent-line); }
+
+/* ============================================================
+   MOTION LAYER
+   ============================================================ */
+
+/* View entry: children of the viewport rise in sequence.
+   --i is stamped by the render pipeline. */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeOnly { from { opacity: 0; } to { opacity: 1; } }
+
+/* .reveal elements are excluded — they own their entrance via the observer,
+   and letting both fire would drop them back to opacity 0 when riseIn ends. */
+#viewport.entering > *:not(.reveal) {
+  animation: riseIn var(--dur-5) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Outgoing view settles back before the next paints */
+#viewport.leaving { opacity: 0; transform: translateY(-6px); transition: opacity var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+
+/* Table / card cascade */
+.cascade > * { animation: fadeUp var(--dur-4) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
+tbody.cascade tr { animation: fadeOnly var(--dur-3) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 16ms); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--dur-5) var(--ease-out), transform var(--dur-5) var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Counter values hold their space while animating */
+.counting { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Respect the user's motion preference — kills every animation above. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  #viewport { scroll-behavior: auto; }
+  .kpi-card:hover, .cal-cell:not(.empty):hover, .hcard:hover { transform: none; }
+}
+
+/* ============================================================
+   LEAFLET THEME OVERRIDES
+   (were trapped inside @media print — that block was never closed)
+   ============================================================ */
+.leaflet-container { background: var(--canvas-deep) !important; font-family: var(--font-sans) !important; }
+/* Desaturate OSM tiles so the map sits inside the palette instead of fighting it */
+.leaflet-tile-pane { filter: saturate(0.58) contrast(0.94) brightness(1.03); }
+html[data-theme="slate-dark"] .leaflet-tile-pane { filter: saturate(0.4) brightness(0.68) contrast(1.06) invert(0.9) hue-rotate(180deg); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-md) !important;
+}
+.leaflet-popup-content { font-family: var(--font-sans) !important; color: var(--text) !important; font-size: 12.5px !important; margin: 13px 15px !important; }
+.leaflet-popup-content h4 { font-family: var(--font-display) !important; font-size: 17px !important; font-weight: 400 !important; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--text-faint) !important; }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--text) !important; }
+.leaflet-bar { border: 1px solid var(--border) !important; box-shadow: var(--shadow-sm) !important; border-radius: var(--radius-md) !important; overflow: hidden; }
+.leaflet-bar a { background-color: var(--card) !important; color: var(--text-2) !important; border-bottom: 1px solid var(--border) !important; }
+.leaflet-bar a:hover { background-color: var(--accent-light) !important; color: var(--accent) !important; }
+.leaflet-control-attribution { background: color-mix(in srgb, var(--card) 82%, transparent) !important; color: var(--text-faint) !important; font-size: 9.5px !important; }
+.leaflet-control-attribution a { color: var(--text-muted) !important; }
+.leaflet-hotel-svg-pin, .leaflet-area-count-marker { background: transparent !important; border: none !important; }
+.leaflet-hotel-svg-pin svg { filter: drop-shadow(0 2px 3px rgba(23, 22, 19, 0.28)); transition: transform var(--dur-2) var(--ease-out); }
+.leaflet-hotel-svg-pin:hover svg { transform: translateY(-3px) scale(1.06); }
+.area-count {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 88%, transparent);
+  border: 1.5px solid #fdfbf7;
+  box-shadow: 0 2px 8px -2px rgba(23, 22, 19, 0.4);
+  color: #fffdf9;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.leaflet-area-count-marker:hover .area-count { transform: scale(1.1); }
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  #sidebar, #header, .controls-bar, .segmented-control, .icon-btn, .favorites-bar,
+  .sync-badge, .side-drawer, .cmdk-overlay, .map-note, .pinpoint-banner { display: none !important; }
+  #app-container { grid-template-columns: 1fr !important; }
+  body { background: #ffffff; color: #000000; height: auto; overflow: visible; display: block; }
+  #main-area { height: auto; overflow: visible; }
+  #viewport { overflow: visible; padding: 0; }
+  .panel, .table-container, .timeline-container, .matrix-container, .dirgrid {
+    border: 1px solid #ccc; box-shadow: none; overflow: visible; max-height: none; break-inside: avoid;
+  }
+  .custom-table th, .matrix-table th { position: static; background: #f2efe9; color: #000000; }
+  .matrix-table .hname, .timeline-table .pl-label, .matrix-table tfoot td { position: static; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  #viewport.entering > * { animation: none !important; }
+  h1.display, h2.display { font-size: 24pt; }
+}
+</style>
+</head>
+<body class="slate-theme">
+
+<!-- ============================================================
+     ICON SPRITE — 1.5px stroke, 24px grid, inherits currentColor.
+     Replaces the emoji set the console previously used as icons.
+     ============================================================ -->
+<svg id="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M3 13h6v8H3zM3 3h6v6H3zM15 3h6v8h-6zM15 15h6v6h-6z"/></symbol>
+  <symbol id="i-matrix" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M9 10v11M15 10v11M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 10h4a1 1 0 0 1 1 1v10M2 21h20M8 7h3M8 11h3M8 15h3"/></symbol>
+  <symbol id="i-operators" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-excl" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></symbol>
+  <symbol id="i-flight" viewBox="0 0 24 24"><path d="M10.2 12.3 3 10.5V8.3l7.2 1.1V4.6a1.6 1.6 0 0 1 3.2 0v4.8L21 8.3v2.2l-7.6 1.8v4.4l2.8 1.5v1.6L12 18.6l-4.2 1.2v-1.6l2.4-1.5z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-10M12 7V3M20 21v-4M20 13V3M1 14h6M9 7h6M17 17h6"/></symbol>
+  <symbol id="i-contacts" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5zM3 8h2M3 12h2M3 16h2"/><circle cx="12" cy="10.5" r="2.3"/><path d="M8.6 17c.5-1.7 1.8-2.5 3.4-2.5s2.9.8 3.4 2.5"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-customize" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2M6 14h12v7H6z"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9M21 4v5h-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 5.5A7 7 0 1 0 17.5 18.5M4 10h9M4 14h9"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-4-4L2 19M16 7h6v6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.5 2.2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 21V11M11 21V5M16 21v-7M21 21v-11"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v11l-4 4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM16 20v-4h4M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-star-off" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z" fill="currentColor" stroke="none" opacity=".28"/></symbol>
+</svg>
+
+<div id="app-container">
+  <!-- Sidebar Panel -->
+  <aside id="sidebar">
+    <div class="brand" title="Crete DMC Reservations Console">
+      <div class="logo">CD</div>
+      <div class="title">Crete DMC<small>Reservations 2026</small></div>
+    </div>
+
+    <div class="nav-label">Operations</div>
+    <nav>
+      <a data-link="dashboard" class="active"><svg class="ic"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+      <a data-link="matrix"><svg class="ic"><use href="#i-matrix"/></svg><span>Allotment Matrix</span></a>
+      <a data-link="hotels"><svg class="ic"><use href="#i-hotel"/></svg><span>Hotel Directory</span></a>
+      <a data-link="operators"><svg class="ic"><use href="#i-operators"/></svg><span>Operators</span></a>
+      <a data-link="stop"><svg class="ic"><use href="#i-stop"/></svg><span>Stop Sales</span></a>
+      <a data-link="excl"><svg class="ic"><use href="#i-excl"/></svg><span>Exclusivities</span></a>
+      <a data-link="flights"><svg class="ic"><use href="#i-flight"/></svg><span>Flights &amp; Rotations</span></a>
+      <a data-link="map"><svg class="ic"><use href="#i-map"/></svg><span>Interactive Map</span></a>
+      <a data-link="tools"><svg class="ic"><use href="#i-tools"/></svg><span>Desk Tools</span></a>
+      <a data-link="contacts"><svg class="ic"><use href="#i-contacts"/></svg><span>Reps &amp; Contacts</span></a>
+      <a data-link="import"><svg class="ic"><use href="#i-import"/></svg><span>Import / Merging</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <a id="toggleCustomize" title="Customize Layout"><svg class="ic"><use href="#i-customize"/></svg><span>Customize Layout</span></a>
+      <div class="theme-row">
+        <span class="lbl"><svg class="ic"><use href="#i-moon"/></svg><span>Dark Mode</span></span>
+        <label class="switch" title="Toggle dark mode">
+          <input type="checkbox" id="darkModeSwitch" aria-label="Dark mode">
+          <span class="track"></span><span class="knob"></span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main View Area -->
+  <main id="main-area">
+    <!-- Header -->
+    <header id="header">
+      <div class="search-box">
+        <input type="text" id="q" placeholder="Search hotels, operators, rooms…   /" autocomplete="off" spellcheck="false">
+        <span class="search-icon"><svg class="ic sm"><use href="#i-search"/></svg></span>
+        <button class="clear-btn" id="clr" title="Clear search"><svg class="ic sm"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="actions">
+        <div class="sync-badge" id="syncStatus" title="Local database state">
+          <span class="indicator"></span> <span class="label">Synced Locally</span>
+        </div>
+        <button class="icon-btn hide-sm" id="cmdkBtn" title="Command Palette (Ctrl+K)">
+          <svg class="ic sm"><use href="#i-command"/></svg><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn sq" id="printBtn" title="Print current sheet (Ctrl+P)">
+          <svg class="ic sm"><use href="#i-print"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Viewport -->
+    <div id="viewport" tabindex="-1"></div>
+  </main>
+</div>
+
+<!-- Sliding Side Panel Drawer -->
+<div class="side-drawer" id="drawer">
+  <div class="side-drawer-content" id="drawerBody"></div>
+</div>
+
+<!-- Command Palette -->
+<div class="cmdk-overlay" id="cmdk">
+  <div class="cmdk-dialog">
+    <div class="cmdk-input-bar">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" id="cmdkIn" placeholder="Jump to a view, hotel or operator…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmdk-list" id="cmdkList"></div>
+  </div>
+</div>
+
+<script id="data" type="application/json"><!-- DATA_PLACEHOLDER --></script>
+<!-- LEAFLET_JS_PLACEHOLDER -->
+<script>
+/* VALIDATION_PLACEHOLDER */
+/* XLSX_IMPORT_PLACEHOLDER */
+const EMBEDDED = JSON.parse(document.getElementById('data').textContent);
+
+/* Global Application State and Memory Store */
+let D = {};
+const DKEY = 'CRETE_DMC_DATABASE_STORE';
+/* ------------------------------------------------------------------
+   OPERATOR ROSTER
+
+   This was previously a hard-coded list of UPPER_SNAKE ids left over from an
+   earlier dataset. data.json keys rooms[].byOp by lowercase slug and lists a
+   different set of partners, so the two never intersected: recompute() summed
+   nothing, every hotel got allot = 0, and the Allotment Matrix rendered empty
+   in all three modes.
+
+   The roster is now read from data.json, which already publishes it as
+   meta.ops (order) and meta.opFull (display names).
+   ------------------------------------------------------------------ */
+let OPS = [];
+const OPLONG = {};   // id -> display name
+const OPF = {};      // id -> short code for column headers
+const OPCOLORS = {}; // id -> light-mode colour
+const OPCOLORS_DARK = {};
+
+/* A designed categorical palette rather than nine saturated primaries:
+   every hue sits at comparable lightness and chroma, so the set reads as
+   one family against the stone canvas. Dark variants are lifted, because
+   the light tones go muddy on a dark ground. */
+const OP_PALETTE = [
+  '#9c4133', // terracotta
+  '#3f5a6b', // slate blue
+  '#4a6b4f', // sage
+  '#a8762a', // amber bronze
+  '#6b5b7b', // muted plum
+  '#8c5a6b', // dusty rose
+  '#45696b', // teal slate
+  '#7a6a4a', // olive khaki
+  '#6b4a3f'  // cocoa
+];
+const OP_PALETTE_DARK = [
+  '#cf8474', '#8aa7b8', '#86a888', '#d3a55e', '#a795b5',
+  '#c194a1', '#80a6a8', '#b8a47c', '#a88376'
+];
+
+/* Short codes are derived, with overrides where initials would collide or
+   read poorly — e.g. a three-word name taking three initials. Site-specific
+   overrides belong in data.json at meta.importMappings, not here. */
+const OP_CODE_OVERRIDES = {
+  'kontiki-big-blue': 'KBB',
+  'sunny-holidays': 'SUN',
+  'peak-point-travel': 'PKP',
+  'mediteraneo': 'MED',
+  'travelland': 'TRV'
+};
+
+function opShortCode(id, name) {
+  if (OP_CODE_OVERRIDES[id]) return OP_CODE_OVERRIDES[id];
+  const words = String(name || id).replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1].slice(0, 2)).toUpperCase();
+  return String(words[0] || id).slice(0, 3).toUpperCase();
+}
+
+/* Rebuilt whenever the database changes, so an import with a different
+   partner list keeps working. */
+function buildOperatorIndex() {
+  // Tally what actually carries allotment, so ordering reflects real volume
+  const totals = {};
+  (D.hotels || []).forEach(h => (h.rooms || []).forEach(r => {
+    Object.entries(r.byOp || {}).forEach(([k, v]) => {
+      const n = +v || 0;
+      if (n) totals[k] = (totals[k] || 0) + n;
+    });
+  }));
+
+  const declared = (D.meta && Array.isArray(D.meta.ops)) ? D.meta.ops.slice() : [];
+  const seen = new Set();
+  OPS = [];
+  // Declared roster first (authoritative order), then anything else found in the data
+  declared.concat(Object.keys(totals)).forEach(id => {
+    if (id && !seen.has(id)) { seen.add(id); OPS.push(id); }
+  });
+
+  const fromMeta = (D.meta && D.meta.opFull) || {};
+  const byId = {};
+  (D.operators || []).forEach(o => { if (o.id) byId[o.id] = o; });
+
+  OPS.forEach((id, i) => {
+    const name = fromMeta[id] || (byId[id] && byId[id].name) ||
+      id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    OPLONG[id] = name;
+    OPF[id] = opShortCode(id, name);
+    OPCOLORS[id] = OP_PALETTE[i % OP_PALETTE.length];
+    OPCOLORS_DARK[id] = OP_PALETTE_DARK[i % OP_PALETTE_DARK.length];
+  });
+}
+
+function isDark() {
+  return document.documentElement.getAttribute('data-theme') === 'slate-dark';
+}
+
+/* ---------- Icon helper for JS-rendered markup ---------- */
+function ico(name, cls) {
+  return `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+
+const state = {
+  view: 'dashboard',
+  searchQuery: '',
+  searchScope: 'all',
+  matrixLoc: '',
+  matrixOp: '',
+  allotMode: 'operator',
+  dirQ: '',
+  dirArea: '',
+  dirStars: '',
+  dirBoard: '',
+  dirType: '',
+  dirSupplier: '',
+  stopQ: '',
+  flMode: 'grid',
+  flAir: '',
+  flOp: '',
+  flMonth: 'Jun',
+  flDay: null,
+  customize: false,
+  secEdit: { stopSales: false, exclusivities: false }
+};
+
+/* Core Functions and Business Logic */
+function esc(s) {
+  return (s == null ? '' : String(s))
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function starsHTML(stars) {
+  const count = Math.min(5, Math.max(0, Math.round(parseFloat(stars)) || 0));
+  if (!count) return '';
+  let out = '<span class="stars" title="' + count + ' star">';
+  for (let i = 0; i < count; i++) out += '<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>';
+  for (let i = count; i < 5; i++) out += '<svg class="ic off" aria-hidden="true"><use href="#i-star-off"/></svg>';
+  return out + '</span>';
+}
+
+function opChip(opId) {
+  const code = OPF[opId] || opId;
+  const col = opColor(opId);
+  return `<span class="badge-ui" style="background: color-mix(in srgb, ${col} 11%, transparent); color: ${col}; border-color: color-mix(in srgb, ${col} 34%, transparent); margin-right: 4px;">${esc(code)}</span>`;
+}
+
+function opName(opId) {
+  return OPLONG[opId] || opId;
+}
+
+function opColor(opId) {
+  const set = isDark() ? OPCOLORS_DARK : OPCOLORS;
+  return set[opId] || OPCOLORS[opId] || 'var(--text-muted)';
+}
+
+function slugify(s) {
+  return (s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function dnorm(s) {
+  return (s == null ? '' : String(s))
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '')
+    .trim();
+}
+
+function _hn(s) {
+  return dnorm(s);
+}
+
+/* Local storage / persistence handlers */
+function loadData() {
+  let data;
+  try {
+    const s = localStorage.getItem(DKEY);
+    if (s) data = JSON.parse(s);
+  } catch (e) {
+    console.error("Local storage read failed:", e);
+  }
+  if (!data) data = JSON.parse(JSON.stringify(EMBEDDED));
+  
+  if (typeof validateData !== 'undefined') {
+    const res = validateData(data);
+    if (!res.valid) {
+      console.error("Local data validation failed:", res.errors);
+      alert("Local data failed validation:\n" + res.errors.slice(0, 4).join("\n") + "\n\nResetting database.");
+      data = JSON.parse(JSON.stringify(EMBEDDED));
+    }
+  }
+  return data;
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(DKEY, JSON.stringify(D));
+    const status = document.getElementById('syncStatus');
+    if (status) {
+      status.className = 'sync-badge';
+      status.querySelector('.label').textContent = 'Synced Locally';
+    }
+  } catch (e) {
+    console.error("Save to local storage failed:", e);
+    const status = document.getElementById('syncStatus');
+    if (status) {
+      status.className = 'sync-badge pending';
+      status.querySelector('.label').textContent = 'Sync Blocked';
+    }
+  }
+}
+
+function resetData() {
+  if (!confirm('Discard all local changes and reset to the built-in database?')) return;
+  try {
+    localStorage.removeItem(DKEY);
+  } catch (e) {}
+  D = loadData();
+  clearDirCache();
+  recompute();
+  render();
+  toast('Database reset successfully.');
+}
+
+/* Aggregate Calculations */
+function recompute() {
+  // Roster first — every tally below is keyed by operator id
+  buildOperatorIndex();
+
+  const tot = {};
+  OPS.forEach(o => tot[o] = 0);
+  tot.REMAINING = 0;
+  let grand = 0;
+  
+  D.hotels.forEach(h => {
+    h.byOp = {};
+    OPS.forEach(o => h.byOp[o] = 0);
+    let rem = 0;
+    let hTot = 0;
+    (h.rooms || []).forEach(r => {
+      Object.entries(r.byOp || {}).forEach(([o, c]) => {
+        c = +c || 0;
+        if (c) {
+          h.byOp[o] += c;
+          tot[o] += c;
+        }
+      });
+      rem += (+r.remaining || 0);
+      grand += (+r.count || 0);
+      hTot += (+r.count || 0);
+    });
+    h.allot = Object.values(h.byOp).reduce((a, b) => a + b, 0);
+    h.totalRooms = hTot;
+    tot.REMAINING += rem;
+  });
+  D.opTotals = tot;
+  D.grandRooms = grand;
+}
+
+/* Cache & Directory Helpers */
+let DIR_ID_IDX = null;
+let DIR_NAME_IDX = null;
+function clearDirCache() { DIR_ID_IDX = null; DIR_NAME_IDX = null; }
+
+function dirIndex() {
+  if (DIR_ID_IDX) return DIR_ID_IDX;
+  DIR_ID_IDX = {};
+  (D.directory || []).forEach(d => { if (d.id) DIR_ID_IDX[d.id] = d; });
+  return DIR_ID_IDX;
+}
+
+function dirNameIndex() {
+  if (DIR_NAME_IDX) return DIR_NAME_IDX;
+  DIR_NAME_IDX = {};
+  (D.directory || []).forEach(d => {
+    const k = dnorm(d.name);
+    if (!DIR_NAME_IDX[k]) DIR_NAME_IDX[k] = d;
+  });
+  return DIR_NAME_IDX;
+}
+
+function dirInfo(name) {
+  const idx = dirNameIndex();
+  const k = dnorm(name);
+  if (idx[k]) return idx[k];
+  for (const dk in idx) {
+    if (dk && Math.min(dk.length, k.length) >= 5 && (dk.startsWith(k) || k.startsWith(dk))) return idx[dk];
+  }
+  return null;
+}
+
+function exclFor(hotelId) {
+  return (D.exclusivities || []).find(e => e.hotelId === hotelId) || null;
+}
+
+function stopFor(hotelId) {
+  return (D.stopSales || []).filter(s => s.hotelId === hotelId);
+}
+
+function hotelPill(nameOrId) {
+  let hotelId = nameOrId;
+  let displayName = nameOrId;
+  const dir = dirIndex()[nameOrId];
+  if (dir) {
+    displayName = dir.name;
+  } else {
+    const d = dirInfo(nameOrId);
+    if (d) {
+      hotelId = d.id;
+      displayName = d.name;
+    }
+  }
+  const hasAllot = D.hotels.some(h => h.hotelId === hotelId);
+  return `<span class="fav-chip" ${hasAllot ? `data-hotel="${esc(hotelId)}"` : ''}>${ico('hotel', 'xs')}${esc(displayName)}</span>`;
+}
+
+function opCodeFor(nameOrId) {
+  const n = (nameOrId || '').toLowerCase();
+  const op = (D.operators || []).find(x => x.id === n || x.name.toLowerCase() === n);
+  if (op && OPS.includes(op.id)) return op.id;
+  return OPS.find(o => o.toLowerCase() === n || opName(o).toLowerCase() === n) || null;
+}
+
+/* Search Scoring Engine */
+const SYN_GROUPS = [
+  ['extra', 'xtra', 'extrabed'], ['single', 'sgl'], ['double', 'dbl'], ['twin', 'twn'],
+  ['triple', 'tpl'], ['quad', 'quadruple'], ['studio', 'std'], ['apartment', 'apt'],
+  ['guaranty', 'guarantee', 'gtd'], ['allotment', 'allot']
+];
+const SYN = {};
+SYN_GROUPS.forEach(g => g.forEach(w => SYN[w] = g[0]));
+
+function norm(s) {
+  return (s == null ? '' : String(s)).toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function toks(s) {
+  const n = norm(s);
+  return n ? n.split(' ').map(t => SYN[t] || t) : [];
+}
+
+function bestScore(query, fields) {
+  const terms = [...new Set(toks(query))];
+  if (!terms.length) return -1;
+  const fw = fields.map((f, i) => ({ w: i === 0 ? 3 : i === 1 ? 2 : 1, toks: toks(f) }));
+  let total = 0, cov = 0;
+  for (const t of terms) {
+    let b = 0;
+    for (const f of fw) {
+      for (const tk of f.toks) {
+        if (tk === t) b = Math.max(b, 1 * f.w);
+        else if (tk.startsWith(t)) b = Math.max(b, 0.8 * f.w);
+        else if (tk.includes(t)) b = Math.max(b, 0.5 * f.w);
+      }
+    }
+    if (b > 0) { cov++; total += b; }
+  }
+  if (cov < terms.length) return -1;
+  return total;
+}
+
+function hl(text, query) {
+  const safe = esc(text);
+  const qs = toks(query).filter(t => t.length > 1);
+  if (!qs.length) return safe;
+  return safe.replace(/[\w]+/g, w => {
+    const nw = SYN[w.toLowerCase()] || w.toLowerCase();
+    for (const q of qs) {
+      if (nw.includes(q)) return `<mark>${w}</mark>`;
+    }
+    return w;
+  });
+}
+
+/* Render Engine & Tab Management */
+const views = {};
+
+// View 1: Dashboard
+views.dashboard = function() {
+  const tot = D.opTotals;
+  const maxVal = Math.max(...OPS.map(o => tot[o] || 0), 1);
+  
+  const progressBars = OPS.map(o => {
+    const val = tot[o] || 0;
+    const pct = Math.round((val / maxVal) * 100);
+    const col = opColor(o);
+    return `
+      <div class="utilization-gauge">
+        <span class="title-label">${esc(opName(o))}</span>
+        <div class="track">
+          <div class="fill" data-fill="${pct}" style="background: ${col}"></div>
+        </div>
+        <span class="value-label" data-count="${val}">0</span>
+      </div>`;
+  }).join('');
+
+  const season = (D.meta && D.meta.season) || '2026';
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Season ${esc(season)} · Incoming Operations</span>
+        <h1 class="display">Reservations Overview</h1>
+        <p class="sub">Live state of the contracted room inventory, operator allotments and sales restrictions across Crete.</p>
+      </div>
+      <button class="icon-btn" onclick="resetData()" title="Discard local edits and reload the built-in database">
+        ${ico('refresh', 'sm')}<span>Reset Database</span>
+      </button>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="kpi-card" onclick="go('matrix')">
+        <span class="badge" style="color: var(--accent);">Active</span>
+        <div class="label">Rooms Allotted</div>
+        <div class="value counting" data-count="${D.grandRooms}">0</div>
+        <div class="subtext">Across ${D.hotels.length} hotels in the allotment matrix</div>
+      </div>
+      <div class="kpi-card" onclick="go('hotels')">
+        <div class="label">Hotel Directory</div>
+        <div class="value counting" data-count="${D.directory.length}">0</div>
+        <div class="subtext">Contracted properties on file</div>
+      </div>
+      <div class="kpi-card" onclick="go('stop')">
+        <div class="label">Stop Sales</div>
+        <div class="value counting" data-count="${D.stopSales.length}" style="color: var(--danger);">0</div>
+        <div class="subtext">Restricted room mappings in force</div>
+      </div>
+      <div class="kpi-card" onclick="go('excl')">
+        <div class="label">Exclusivities</div>
+        <div class="value counting" data-count="${D.exclusivities.length}" style="color: var(--success);">0</div>
+        <div class="subtext">Properties dedicated to one operator</div>
+      </div>
+    </div>
+
+    <div class="tools-grid reveal" style="grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);">
+      <div class="panel">
+        <div class="panel-title">${ico('chart', 'sm')} Allotments per Operator <span class="count">${OPS.length} partners</span></div>
+        ${progressBars}
+      </div>
+      <div class="panel">
+        <div class="panel-title">${ico('bolt', 'sm')} Quick Navigation</div>
+        <div class="favorites-bar">
+          <span class="fav-chip" onclick="go('matrix')">${ico('matrix', 'xs')}Matrix Grid</span>
+          <span class="fav-chip" onclick="go('stop')">${ico('stop', 'xs')}Stop Sales</span>
+          <span class="fav-chip" onclick="go('flights')">${ico('flight', 'xs')}Rotations</span>
+          <span class="fav-chip" onclick="go('tools')">${ico('tools', 'xs')}Calculators</span>
+          <span class="fav-chip" onclick="go('map')">${ico('map', 'xs')}Map</span>
+          <span class="fav-chip" onclick="go('contacts')">${ico('contacts', 'xs')}Contacts</span>
+        </div>
+        <hr class="rule" style="margin: 20px 0 16px;">
+        <div class="panel-title" style="border: none; padding: 0; margin-bottom: 12px;">${ico('info', 'sm')} Inventory</div>
+        <div class="utilization-gauge" style="border: none; padding-top: 0;">
+          <span class="title-label">Unsold remaining</span>
+          <span class="value-label" data-count="${tot.REMAINING || 0}" style="margin-left: auto; width: auto;">0</span>
+        </div>
+        <div class="utilization-gauge" style="border: none;">
+          <span class="title-label">Total contracted</span>
+          <span class="value-label" data-count="${D.grandRooms}" style="margin-left: auto; width: auto;">0</span>
+        </div>
+      </div>
+    </div>
+  `;
+};
+
+// View 2: Allotment Matrix
+views.matrix = function() {
+  const locs = [...new Set(D.hotels.map(h => dirIndex()[h.hotelId]?.place).filter(Boolean))].sort();
+  const filteredHotels = D.hotels.filter(h => {
+    const info = dirIndex()[h.hotelId] || {};
+    const loc = info.place || '';
+    if (state.matrixLoc && loc !== state.matrixLoc) return false;
+    if (state.matrixOp && (h.byOp[state.matrixOp] || 0) <= 0) return false;
+    return true;
+  });
+
+  let renderContent = '';
+  if (state.allotMode === 'matrix') {
+    // Grid View
+    const opsToRender = state.matrixOp ? [state.matrixOp] : OPS;
+    const colTotals = {};
+    opsToRender.forEach(o => colTotals[o] = 0);
+    let grandTotal = 0;
+    let remTotal = 0;
+
+    const rowsHTML = filteredHotels.map(h => {
+      let rowSum = 0;
+      const cells = opsToRender.map((o, ci) => {
+        const val = h.byOp[o] || 0;
+        colTotals[o] += val;
+        rowSum += val;
+        return `<td class="cell ${val ? '' : 'zero'}" data-col="${ci}" style="${val ? `background: color-mix(in srgb, ${opColor(o)} 11%, transparent); color: ${opColor(o)};` : ''}">${val || '·'}</td>`;
+      }).join('');
+      
+      grandTotal += rowSum;
+      const rem = (h.rooms || []).reduce((acc, r) => acc + (r.remaining || 0), 0);
+      remTotal += rem;
+
+      const ex = exclFor(h.hotelId);
+      const info = dirIndex()[h.hotelId] || {};
+      const name = info.name || h.hotelId;
+      const stars = info.stars || '';
+      
+      return `
+        <tr>
+          <td class="hname" data-hotel="${esc(h.hotelId)}">
+            <b>${esc(name)}</b> ${starsHTML(stars)}
+            ${ex && /yes/i.test(ex.to) ? `<span class="badge-ui guarantee" style="font-size: 9px; margin-left: 6px;">Excl ${esc(opName(ex.operatorId))}</span>` : ''}
+            <div style="font-size: 11px; color: var(--text-muted);">${esc(info.place || '')}</div>
+          </td>
+          ${cells}
+          <td class="cell total">${rowSum}</td>
+          <td class="cell ${rem ? 'warn' : 'zero'}">${rem || '·'}</td>
+        </tr>`;
+    }).join('');
+
+    renderContent = `
+      <div class="matrix-container">
+        <table class="matrix-table" id="matrixTable">
+          <thead>
+            <tr>
+              <th class="hname">Hotel</th>
+              ${opsToRender.map((o, ci) => `<th data-col="${ci}" title="${esc(opName(o))}" style="color:${opColor(o)}">${esc(OPF[o] || o)}</th>`).join('')}
+              <th>Total</th>
+              <th>Rem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHTML}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="hname">Total</td>
+              ${opsToRender.map((o, ci) => `<td data-col="${ci}">${colTotals[o]}</td>`).join('')}
+              <td>${grandTotal}</td>
+              <td>${remTotal}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>`;
+  } else if (state.allotMode === 'operator') {
+    // By Operator
+    const opsToRender = state.matrixOp ? [state.matrixOp] : OPS;
+    renderContent = opsToRender.map(o => {
+      const list = filteredHotels.map(h => {
+        const val = h.byOp[o] || 0;
+        const types = (h.rooms || []).filter(r => r.byOp && r.byOp[o]).map(r => `${r.type} (x${r.byOp[o]})`);
+        return { h, val, types };
+      }).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
+
+      if (!list.length) return '';
+      const totalRooms = list.reduce((acc, x) => acc + x.val, 0);
+
+      return `
+        <div class="panel flush op-coded reveal" style="--op-color: ${opColor(o)};">
+          <div class="panel-title" style="margin: 0; padding: 18px 20px 14px;">
+            <span class="dot-mark" style="background:${opColor(o)};"></span>
+            ${esc(opName(o))}
+            <span class="count">${totalRooms} rooms · ${list.length} hotels</span>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <tbody>
+                ${list.map(x => {
+                  const info = dirIndex()[x.h.hotelId] || {};
+                  return `
+                    <tr>
+                      <td>
+                        <a class="linkish" data-hotel="${esc(x.h.hotelId)}"><b>${esc(info.name || x.h.hotelId)}</b></a>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${esc(info.place || '')}</div>
+                      </td>
+                      <td style="color: var(--text-muted); font-size: 11.5px;">${esc(x.types.join(' · '))}</td>
+                      <td class="num"><span class="badge-ui allotment">${x.val} rooms</span></td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }).join('') || emptyState('No allotments matched', 'Adjust the location or operator filter to widen the result set.');
+  } else {
+    // Grid list
+    renderContent = `<div class="dirgrid">` + filteredHotels.map(h => {
+      const ops = OPS.filter(o => h.byOp[o]);
+      if (!ops.length) return '';
+      const info = dirIndex()[h.hotelId] || {};
+      const rem = h.rooms.reduce((acc, r) => acc + (r.remaining || 0), 0);
+      return `
+        <div class="hcard allotin" data-hotel="${esc(h.hotelId)}">
+          <div class="hn">${esc(info.name || h.hotelId)} ${starsHTML(info.stars)}</div>
+          <div class="meta">${esc(info.place || '')} &middot; ${h.allot} rooms${rem ? ` · ${rem} free` : ''}</div>
+          <div class="row">
+            ${ops.map(o => `<span class="badge-ui" style="background: color-mix(in srgb, ${opColor(o)} 13%, transparent); color:${opColor(o)}; border-color: color-mix(in srgb, ${opColor(o)} 32%, transparent);">${esc(OPF[o] || o)} ${h.byOp[o]}</span>`).join(' ')}
+          </div>
+        </div>`;
+    }).join('') + `</div>`;
+  }
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Contracted Inventory</span>
+        <h1 class="display sm">Allotment Matrix</h1>
+      </div>
+    </div>
+    <div class="controls-bar" style="margin-top: -8px;">
+      <div class="toolbar-group">
+        <div class="segmented-control">
+          <button class="${state.allotMode === 'operator' ? 'active' : ''}" onclick="state.allotMode='operator'; render();">By Operator</button>
+          <button class="${state.allotMode === 'hotel' ? 'active' : ''}" onclick="state.allotMode='hotel'; render();">By Hotel</button>
+          <button class="${state.allotMode === 'matrix' ? 'active' : ''}" onclick="state.allotMode='matrix'; render();">Grid</button>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <select class="form-select" id="mLoc">
+          <option value="">All Locations</option>
+          ${locs.map(l => `<option ${state.matrixLoc === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+        </select>
+        <select class="form-select" id="mOp">
+          <option value="">All Operators</option>
+          ${OPS.map(o => `<option value="${o}" ${state.matrixOp === o ? 'selected' : ''}>${esc(opName(o))}</option>`).join('')}
+        </select>
+        <button class="icon-btn" onclick="exportRooming()">${ico('download', 'sm')}<span>Export CSV</span></button>
+      </div>
+    </div>
+    ${renderContent}
+  `;
+};
+
+// View 3: Hotel Directory
+views.hotels = function() {
+  const dir = D.directory || [];
+  const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+  const areas = uniq(dir.map(d => d.area)).sort();
+  const places = uniq(dir.map(d => d.place)).sort();
+  const boards = uniq(dir.map(d => d.board)).sort();
+  const suppliers = uniq(dir.map(d => d.supplier)).sort();
+  const starOpts = uniq(dir.map(d => d.stars)).sort((a, b) => parseFloat(b) - parseFloat(a));
+  
+  const q = (state.dirQ || '').toLowerCase().trim();
+  const filtered = dir.filter(d => {
+    if (state.dirArea && d.area !== state.dirArea && d.place !== state.dirArea) return false;
+    if (state.dirStars && d.stars !== state.dirStars) return false;
+    if (state.dirBoard && d.board !== state.dirBoard) return false;
+    if (state.dirType && d.type !== state.dirType) return false;
+    if (state.dirSupplier && d.supplier !== state.dirSupplier) return false;
+    if (q && !(d.name + ' ' + d.place + ' ' + d.area + ' ' + d.supplier).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const cards = filtered.map(g => {
+    const inAllot = D.hotels.some(h => h.hotelId === g.id);
+    return `
+      <div class="hcard ${inAllot ? 'allotin' : ''}" data-hotel="${esc(g.id)}">
+        <div class="hn">${hl(g.name, state.dirQ)} ${starsHTML(g.stars)}</div>
+        <div class="meta">${esc(g.area || '')}${g.place ? ` &middot; ${esc(g.place)}` : ''}</div>
+        <div class="row">
+          <span class="badge-ui ${g.type === 'Guarantee' ? 'guarantee' : 'allotment'}">${esc(g.type)}</span>
+          ${g.board ? `<span class="badge-ui neutral">${esc(g.board)}</span>` : ''}
+          ${inAllot ? `<span class="badge-ui available">In Matrix</span>` : ''}
+        </div>
+        ${g.supplier ? `<div class="meta" style="margin-top: 4px; font-size: 10.5px; color: var(--text-faint);">${esc(g.supplier)}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Contracted Properties</span>
+        <h1 class="display sm">Hotel Directory</h1>
+        <p class="sub">${filtered.length} of ${dir.length} properties shown.</p>
+      </div>
+    </div>
+    <div class="controls-bar" style="margin-top: -8px;">
+      <div class="toolbar-group">
+        <input type="text" class="form-input" id="dirQ" placeholder="Search directory…" value="${esc(state.dirQ)}" style="width: 210px;">
+        <select class="form-select" id="dirArea">
+          <option value="">All Regions</option>
+          <optgroup label="Regions">${areas.map(a => `<option ${state.dirArea === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</optgroup>
+          <optgroup label="Places">${places.map(p => `<option ${state.dirArea === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</optgroup>
+        </select>
+        <select class="form-select" id="dirStars"><option value="">All Stars</option>${starOpts.map(s => `<option value="${esc(s)}" ${state.dirStars === s ? 'selected' : ''}>${esc(s)} Stars</option>`).join('')}</select>
+        <select class="form-select" id="dirBoard"><option value="">All Boards</option>${boards.map(b => `<option ${state.dirBoard === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+      </div>
+      <div class="toolbar-group">
+        <button class="icon-btn ghost" onclick="state.dirQ=''; state.dirArea=''; state.dirStars=''; state.dirBoard=''; state.dirType=''; state.dirSupplier=''; render();">${ico('refresh', 'sm')}<span>Reset filters</span></button>
+      </div>
+    </div>
+    ${cards ? `<div class="dirgrid">${cards}</div>` : emptyState('No properties matched', 'Try clearing a filter or searching a shorter term.')}
+  `;
+};
+
+// View 4: Operators View
+views.operators = function() {
+  const list = D.operators || [];
+  const cards = list.map(o => {
+    const code = opCodeFor(o.id);
+    const col = code ? opColor(code) : 'var(--border)';
+    const allot = code ? (D.opTotals && D.opTotals[code]) || 0 : 0;
+    return `
+      <div class="opcard" data-op="${esc(o.id)}" style="--op-color: ${col};">
+        <div class="on2">${esc(o.name)}</div>
+        <div class="mk">${esc(o.market || 'Generic market')} &middot; ${esc(o.type || 'TO')}</div>
+        <div class="row">
+          ${allot ? `<span class="badge-ui" style="background: color-mix(in srgb, ${col} 12%, transparent); color:${col}; border-color: color-mix(in srgb, ${col} 32%, transparent);">${allot} rooms</span>` : ''}
+          ${o.channel ? `<span class="badge-ui neutral">${esc(o.channel)}</span>` : ''}
+          ${o.airports ? `<span class="badge-ui neutral">${ico('flight', 'xs')}${esc(o.airports)}</span>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Trading Partners</span>
+        <h1 class="display sm">Operator Profiles</h1>
+        <p class="sub">Source markets, distribution channels and contracted volume per tour operator.</p>
+      </div>
+    </div>
+    ${cards ? `<div class="opgrid">${cards}</div>` : emptyState('No operators on file', 'Import an operator sheet to populate this view.')}
+  `;
+};
+
+// View 5: Stop Sales
+views.stop = function() {
+  const q = (state.stopQ || '').toLowerCase().trim();
+  let filtered = D.stopSales.filter(s => s.hotelId || s.room || s.remarks);
+  if (q) {
+    filtered = filtered.filter(s => {
+      const name = dirIndex()[s.hotelId]?.name || s.hotelId || '';
+      return (name + ' ' + (s.room || '') + ' ' + (s.remarks || '')).toLowerCase().includes(q);
+    });
+  }
+
+  const listRows = filtered.map((s, index) => {
+    const name = dirIndex()[s.hotelId]?.name || s.hotelId;
+    const hasAllot = D.hotels.some(h => h.hotelId === s.hotelId);
+    const p = parseRemark(s);
+    return `
+      <tr>
+        <td>
+          ${hasAllot ? `<a class="linkish" data-hotel="${esc(s.hotelId)}"><b>${esc(name)}</b></a>` : `<b>${esc(name)}</b>`}
+        </td>
+        <td>${esc(p.room) || '<span style="color:var(--text-muted)">—</span>'}</td>
+        <td>
+          ${p.kind === 'notin' ? '<span class="badge-ui not-in-contract">Not in Contract</span>' : (p.correctRoom ? `<span class="badge-ui available">${esc(p.correctRoom)}</span>` : '<span style="color:var(--text-muted)">—</span>')}
+        </td>
+        <td style="color: var(--text-muted); font-size: 12.5px;">${esc(s.remarks)}</td>
+      </tr>`;
+  }).join('');
+
+  const peakPanel = `
+    <div class="panel" style="border-color: color-mix(in srgb, var(--warn) 26%, transparent); background: color-mix(in srgb, var(--warn-light) 62%, var(--card));">
+      <div class="panel-title" style="color: var(--warn); border-color: color-mix(in srgb, var(--warn) 20%, transparent);">
+        ${ico('note', 'sm')} Direct Booking Overrides · Peak Point
+      </div>
+      <div class="favorites-bar">
+        ${(D.peakOpened || []).map((p, i) => `
+          <span class="fav-chip">
+            ${esc(dirIndex()[p]?.name || p)}
+            <span class="remove" onclick="removePeak(${i})" title="Remove override">${ico('close', 'xs')}</span>
+          </span>`).join('') || '<span style="color: var(--text-muted); font-size:12px;">No override properties recorded.</span>'}
+      </div>
+      <div style="margin-top: 14px; display: flex; gap: 7px; flex-wrap: wrap;">
+        <input type="text" class="form-input" id="peakInput" placeholder="Hotel name or ID…" style="width: 260px;">
+        <button class="icon-btn" onclick="addPeak()">Add override</button>
+      </div>
+    </div>`;
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Sales Restrictions</span>
+        <h1 class="display sm">Stop Sales &amp; Room Mapping</h1>
+        <p class="sub">Quoted room names that do not match the contract standard, and properties closed to allotment.</p>
+      </div>
+    </div>
+    <div class="controls-bar" style="margin-top: -8px;">
+      <div class="toolbar-group">
+        <input type="text" class="form-input" id="stopQ" placeholder="Filter stop sales…" value="${esc(state.stopQ)}" style="width: 230px;">
+      </div>
+      <div class="toolbar-group">
+        <span style="font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--text-faint);">${filtered.length} records</span>
+        <button class="icon-btn ghost" onclick="state.stopQ=''; render();">${ico('refresh', 'sm')}<span>Clear</span></button>
+      </div>
+    </div>
+    ${peakPanel}
+    ${listRows ? `
+    <div class="table-container">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Hotel</th>
+            <th>Quoted Room Name</th>
+            <th>Contract Standard</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>${listRows}</tbody>
+      </table>
+    </div>` : emptyState('No stop sales matched', 'Clear the filter to see all restriction records.')}
+  `;
+};
+
+// View 6: Exclusivities
+views.excl = function() {
+  const list = D.exclusivities || [];
+  const byOp = {};
+  const trendOnly = [];
+
+  list.forEach(e => {
+    if (/yes/i.test(e.to) && e.operatorId) {
+      (byOp[e.operatorId] = byOp[e.operatorId] || []).push(e);
+    } else if (/yes/i.test(e.trend)) {
+      trendOnly.push(e);
+    }
+  });
+
+  const cards = Object.entries(byOp).map(([opId, items]) => {
+    return `
+      <div class="panel op-coded reveal" style="--op-color: ${opColor(opId)};">
+        <div class="panel-title">
+          <span class="dot-mark" style="background:${opColor(opId)};"></span>
+          Exclusive to ${esc(opName(opId))}
+          <span class="count">${items.length} ${items.length === 1 ? 'hotel' : 'hotels'}</span>
+        </div>
+        <div class="favorites-bar">
+          ${items.map(item => hotelPill(item.hotelId)).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Dedicated Inventory</span>
+        <h1 class="display sm">Operator Exclusivities</h1>
+        <p class="sub">Properties committed to a single tour operator for the season, and those held exclusively by the DMC.</p>
+      </div>
+    </div>
+    ${cards}
+    ${trendOnly.length ? `
+      <div class="panel op-coded reveal" style="--op-color: var(--accent);">
+        <div class="panel-title">
+          <span class="dot-mark" style="background: var(--accent);"></span>
+          Exclusive to the DMC
+          <span class="count">${trendOnly.length} ${trendOnly.length === 1 ? 'hotel' : 'hotels'}</span>
+        </div>
+        <div class="favorites-bar">
+          ${trendOnly.map(item => hotelPill(item.hotelId)).join('')}
+        </div>
+      </div>` : ''}
+    ${!cards && !trendOnly.length ? emptyState('No exclusivities recorded', 'Exclusivity agreements will appear here once imported.') : ''}
+  `;
+};
+
+// View 7: Flights & Rotations
+views.flights = function() {
+  const mode = state.flMode || 'grid';
+  const airs = state.flAir ? [state.flAir] : ['HER', 'CHQ'];
+  
+  const toolbar = `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Charter Programme</span>
+        <h1 class="display sm">Flights &amp; Rotations</h1>
+      </div>
+    </div>
+    <div class="controls-bar" style="margin-top: -8px;">
+      <div class="toolbar-group">
+        <div class="segmented-control">
+          <button class="${mode === 'grid' ? 'active' : ''}" onclick="state.flMode='grid'; render();">Rotations Timeline</button>
+          <button class="${mode === 'cal' ? 'active' : ''}" onclick="state.flMode='cal'; render();">Seat Calendar</button>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <div class="segmented-control">
+          <button class="${!state.flAir ? 'active' : ''}" onclick="state.flAir=''; render();">Both</button>
+          <button class="${state.flAir === 'HER' ? 'active' : ''}" onclick="state.flAir='HER'; render();">HER</button>
+          <button class="${state.flAir === 'CHQ' ? 'active' : ''}" onclick="state.flAir='CHQ'; render();">CHQ</button>
+        </div>
+      </div>
+    </div>`;
+
+  if (mode === 'cal') {
+    return toolbar + flightsCalendar();
+  }
+
+  const grids = airs.map(air => {
+    const list = (D.arrivals[air] || []).filter(r => r.days.some(x => x));
+    if (!list.length) return '';
+    
+    // Month Headers
+    const days = D.arrivals.days || [];
+    let monthHTML = '';
+    let i = 0;
+    while (i < days.length) {
+      const m = days[i].m;
+      let j = i;
+      while (j < days.length && days[j].m === m) j++;
+      monthHTML += `<th class="mh-span" colspan="${j - i}">${esc(m)}</th>`;
+      i = j;
+    }
+
+    const rows = list.map(r => {
+      const opCode = progOp(r.label);
+      const col = opCode ? opColor(opCode) : 'var(--accent)';
+      
+      const cells = days.map((d, index) => {
+        const active = r.days[index];
+        const seats = Math.max(seatsForLabel(r.label, air), 0);
+        return `<td class="${d.dow === 'S' || d.dow === 'Sun' ? 'we-cell' : ''}">${active ? `<span class="arr-pill" style="background: ${col};" title="${esc(r.label)} &middot; ~${seats} seats">${seats || '•'}</span>` : ''}</td>`;
+      }).join('');
+
+      return `
+        <tr>
+          <td class="pl-label">
+            ${opCode ? `<span class="dot-mark" style="background:${col}; margin-right:7px;"></span>` : ''}
+            <b>${esc(r.label)}</b>
+          </td>
+          ${cells}
+        </tr>`;
+    }).join('');
+
+    return `
+      <div class="panel flush reveal">
+        <div class="panel-title" style="margin: 0; padding: 18px 20px 14px;">
+          ${ico('flight', 'sm')} ${air === 'HER' ? 'Heraklion · HER' : 'Chania · CHQ'}
+          <span class="count">${list.length} rotations</span>
+        </div>
+        <div class="timeline-container">
+          <table class="timeline-table">
+            <thead>
+              <tr>
+                <th class="pl-label">Flight Route</th>
+                ${monthHTML}
+              </tr>
+              <tr>
+                <th class="pl-label"></th>
+                ${days.map(d => `<th class="dnum">${d.d}</th>`).join('')}
+              </tr>
+              <tr>
+                <th class="pl-label"></th>
+                ${days.map(d => `<th class="dwd">${esc(d.dow)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }).join('');
+
+  return toolbar + grids;
+};
+
+// Flights Helpers
+const MONTHS = [['Jun', 5], ['Jul', 6], ['Aug', 7], ['Sep', 8]];
+/* Seat capacity for an arrivals row.
+
+   This matched on `f.op`, but the flights table keys rows by `operatorId` —
+   `toks(undefined)[0]` was always empty, so every lookup returned 0 seats and
+   both the timeline pills and the seat calendar showed no capacity at all.
+
+   An operator can run several rotations from the same airport, and nothing
+   links a specific arrivals label to a specific flights row, so this reports
+   the largest published seat count for that operator and airport — an upper
+   bound on a single rotation, not a total.
+
+   Where the arrival calendar carries per-date seat counts (seatsByDay, set by
+   the XLSX importer), prefer those: they are exact. */
+function seatsForLabel(label, air) {
+  const opId = progOp(label);
+  if (!opId) return 0;
+  let best = 0;
+  (D.flights || []).forEach(f => {
+    if (f.operatorId !== opId) return;
+    const m = String((air === 'HER' ? f.herS : f.chqS) || '').match(/\d+/);
+    if (m) best = Math.max(best, +m[0]);
+  });
+  return best;
+}
+
+function progOp(label) {
+  const term = (toks(label)[0] || '').toUpperCase();
+  for (const o of OPS) {
+    if (o.toUpperCase().startsWith(term.slice(0, 4)) || term.startsWith(o.toUpperCase().slice(0, 4))) return o;
+  }
+  return null;
+}
+
+function arrivalsOn(di, air, op) {
+  const out = [];
+  ['HER', 'CHQ'].forEach(a => {
+    if (air && a !== air) return;
+    (D.arrivals[a] || []).forEach(r => {
+      if (op && toks(r.label)[0] !== toks(op)[0]) return;
+      if (r.days[di]) {
+        // Exact per-date figure when the calendar carried one, else the
+        // operator-level upper bound from the flights table
+        const exact = r.seatsByDay && r.seatsByDay[di];
+        out.push({ label: r.label, air: a, seats: exact > 0 ? exact : seatsForLabel(r.label, a) });
+      }
+    });
+  });
+  return out;
+}
+
+function flightsCalendar() {
+  const days = D.arrivals.days || [];
+  const monthDays = days.map((d, i) => ({ ...d, i })).filter(d => d.m === state.flMonth);
+  let maxSeats = 1;
+  monthDays.forEach(d => {
+    const total = arrivalsOn(d.i, state.flAir, '').reduce((acc, curr) => acc + curr.seats, 0);
+    if (total > maxSeats) maxSeats = total;
+  });
+
+  const cells = [];
+  if (monthDays.length) {
+    const year = 2026;
+    const monthIndex = MONTHS.find(m => m[0] === state.flMonth)[1];
+    const firstDow = (new Date(year, monthIndex, +monthDays[0].d).getDay() + 6) % 7;
+    for (let k = 0; k < firstDow; k++) cells.push(null);
+  }
+  monthDays.forEach(d => cells.push(d));
+  while (cells.length % 7) cells.push(null);
+
+  const calBody = cells.map((d, i) => {
+    if (!d) return '<div class="cal-cell empty"></div>';
+    const arr = arrivalsOn(d.i, state.flAir, '');
+    const seatsTotal = arr.reduce((acc, x) => acc + x.seats, 0);
+    const intens = seatsTotal ? (0.15 + 0.85 * (seatsTotal / maxSeats)) : 0;
+    const dots = [...new Set(arr.map(x => progOp(x.label)).filter(Boolean))].map(o => `<span class="dot" style="background: ${opColor(o)};"></span>`).join('');
+    const selected = state.flDay === d.i;
+    
+    /* Heat is carried by a bronze wash, capped low so text stays legible */
+    const wash = seatsTotal ? Math.round(intens * 26) : 0;
+    return `
+      <div class="cal-cell ${selected ? 'active' : ''}" data-flday="${d.i}" style="--i:${i}; background: ${wash ? `color-mix(in srgb, var(--accent) ${wash}%, var(--card))` : 'var(--card)'}">
+        <span class="day-num">${d.d}<span style="font-size:9px; color: var(--text-faint); margin-left:4px;">${d.dow}</span></span>
+        ${seatsTotal ? `<span class="seat-ct">${seatsTotal}<span style="font-family: var(--font-sans); font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.12em; color:var(--text-faint); margin-left:5px;">seats</span></span>` : ''}
+        <div class="cal-dots">${dots}</div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="favorites-bar" style="margin-bottom: 18px;">
+      ${MONTHS.map(([m]) => `<span class="fav-chip ${state.flMonth === m ? 'active' : ''}" onclick="state.flMonth='${m}'; render();">${m}</span>`).join('')}
+    </div>
+    <div class="tools-grid" style="grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);">
+      <div>
+        <div class="cal-grid" style="margin-bottom: 6px;">
+          <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div><div class="cal-dow">Sun</div>
+        </div>
+        <div class="cal-grid cascade">${calBody}</div>
+      </div>
+      <div class="panel" id="flDetailPanel">
+        ${flDayDetail()}
+      </div>
+    </div>`;
+}
+
+function flDayDetail() {
+  if (state.flDay == null) {
+    return `<div style="text-align:center; padding: 52px 12px; color: var(--text-muted);">
+      ${ico('clock', 'xl')}
+      <div style="font-family: var(--font-display); font-size: 19px; color: var(--text-2); margin-top: 12px;">No date selected</div>
+      <p style="font-size: 12px; margin-top: 6px;">Choose a day to list its arriving rotations.</p>
+    </div>`;
+  }
+  const d = D.arrivals.days[state.flDay];
+  const arr = arrivalsOn(state.flDay, state.flAir, '');
+  if (!arr.length) {
+    return `<div class="panel-title">${d.m} ${d.d}</div><p style="color:var(--text-muted); font-size: 12.5px;">No arrivals scheduled for this date.</p>`;
+  }
+  const total = arr.reduce((acc, curr) => acc + curr.seats, 0);
+
+  return `
+    <div class="panel-title">${d.m} ${d.d} · Arrivals <span class="count">~${total} seats</span></div>
+    <div class="table-container">
+      <table class="custom-table">
+        <tbody>
+          ${arr.map(x => {
+            const opCode = progOp(x.label);
+            const col = opCode ? opColor(opCode) : 'var(--accent)';
+            return `
+              <tr>
+                <td>
+                  ${opCode ? `<span class="dot-mark" style="background:${col}; margin-right:7px;"></span>` : ''}
+                  <b>${esc(x.label)}</b>
+                </td>
+                <td><span class="badge-ui neutral">${x.air}</span></td>
+                <td class="num"><span class="badge-ui allotment">${x.seats || '?'} seats</span></td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// View 8: Desk Tools
+views.tools = function() {
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Reservations Desk</span>
+        <h1 class="display sm">Operations Tools</h1>
+        <p class="sub">Everyday calculations for quoting, invoicing and season splits.</p>
+      </div>
+    </div>
+    <div class="tools-grid">
+      <!-- Tool 1: Tax Calculator -->
+      <div class="tool-card">
+        <h4>${ico('euro', 'sm')} Overnight Stay Tax</h4>
+        <p class="desc">Calculate the climate resilience stay tax per room night.</p>
+        <div class="t-row">
+          <div class="f-group">
+            <label>Rating</label>
+            <select class="form-select" id="stayRating" onchange="calcStayTax()">
+              <option value="1">1-2 Star Hotels / Apts</option>
+              <option value="3" selected>3 Star Hotels</option>
+              <option value="4">4 Star Hotels</option>
+              <option value="5">5 Star Hotels</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Nights</label>
+            <input type="number" class="form-input" id="stayNights" value="7" style="width: 70px;" onchange="calcStayTax()">
+          </div>
+        </div>
+        <div class="output-val" id="stayTaxOut">Total Stay Tax: €21.00</div>
+      </div>
+
+      <!-- Tool 2: SPO Margin Calculator -->
+      <div class="tool-card">
+        <h4>${ico('trend', 'sm')} SPO Net / Gross Markup</h4>
+        <p class="desc">Calculate margins, markup, and net price from gross stay rates.</p>
+        <div class="t-row">
+          <div class="f-group">
+            <label>Gross Price (€)</label>
+            <input type="number" class="form-input" id="spoGross" value="120" onchange="calcSpo()">
+          </div>
+          <div class="f-group">
+            <label>Commission (%)</label>
+            <input type="number" class="form-input" id="spoComm" value="15" style="width: 70px;" onchange="calcSpo()">
+          </div>
+        </div>
+        <div class="output-val" id="spoOut">Net stays: €102.00 &middot; Margin: €18.00</div>
+      </div>
+
+      <!-- Tool 3: Split Season stays -->
+      <div class="tool-card">
+        <h4>${ico('clock', 'sm')} Split-Season Stay</h4>
+        <p class="desc">Distribute stay nights across overlapping rate seasons.</p>
+        <div class="t-row">
+          <div class="f-group">
+            <label>Total Nights</label>
+            <input type="number" class="form-input" id="splitTotal" value="14" onchange="calcSplit()">
+          </div>
+          <div class="f-group">
+            <label>Nights in High Season</label>
+            <input type="number" class="form-input" id="splitHigh" value="5" onchange="calcSplit()">
+          </div>
+        </div>
+        <div class="output-val" id="splitOut">Low Season: 9 nights &middot; High Season: 5 nights</div>
+      </div>
+    </div>
+  `;
+};
+
+// View 9: Reps & Contacts
+views.contacts = function() {
+  const list = D.contacts || [];
+  const rows = list.map(c => `
+    <tr>
+      <td><b>${esc(c.name)}</b></td>
+      <td><span class="badge-ui neutral">${esc(c.group || 'General')}</span></td>
+      <td style="color: var(--text-muted);">${esc(c.area || 'Crete')}</td>
+      <td><a class="copyable phone linkish" data-copy="${esc(c.phone)}" title="Click to copy">${esc(c.phone)}</a></td>
+    </tr>`).join('');
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">On-Island Support</span>
+        <h1 class="display sm">Representatives &amp; Contacts</h1>
+        <p class="sub">Duty reps and partner desks by region. Click a number to copy it.</p>
+      </div>
+    </div>
+    ${rows ? `
+    <div class="table-container">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Region</th>
+            <th>Telephone</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>` : emptyState('No contacts on file', 'Rep contact details will appear here once imported.')}
+  `;
+};
+
+// View 10: Import View
+views.import = function() {
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Data Management</span>
+        <h1 class="display sm">Import &amp; Merge</h1>
+        <p class="sub">Replace the working database from a season export. Changes stay local to this browser until you export them again.</p>
+      </div>
+      <button class="icon-btn" onclick="exportDatabase()">${ico('download', 'sm')}<span>Export database</span></button>
+    </div>
+
+    <div class="panel" style="max-width: 640px;">
+      <div class="panel-title">${ico('import', 'sm')} Upload a database file</div>
+      <div id="dropZone" class="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('importFile').click()">
+        ${ico('file', 'xl')}
+        <div class="dz-title">Drop the operations workbook or a JSON export</div>
+        <div class="dz-sub">.xlsx · .xls · .json — or click to browse</div>
+        <input type="file" id="importFile" accept=".json,.xlsx,.xls" style="display:none;" onchange="handleFileSelect(event)">
+      </div>
+      <div id="importReport"></div>
+      <div class="panel quiet" style="margin: 18px 0 0; padding: 14px 16px; display: flex; gap: 11px; align-items: flex-start;">
+        ${ico('info', 'sm')}
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 1.55;">
+          Reads <b style="color: var(--text-2); font-weight: 550;">Reservations_Operations_Bible_2026.xlsx</b> or the raw
+          working book. Refreshes allotments, stop sales, exclusivities, flights, the arrival calendar, contacts and tax.
+          The ${(D.directory || []).length}-property directory is preserved and extended, never replaced — nothing is
+          written until you review the summary and confirm.
+        </div>
+      </div>
+    </div>
+  `;
+};
+
+// View 11: Interactive Map View
+views.map = function() {
+  const pinned = (D.directory || []).filter(d => d.lat && d.lng).length;
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Geography</span>
+        <h1 class="display sm">Interactive Map</h1>
+        <p class="sub">${pinned} of ${(D.directory || []).length} properties have exact coordinates; the rest are grouped by resort.</p>
+      </div>
+      <div id="mapPinpointBanner" class="pinpoint-banner">
+        <span class="pb-text">${ico('pin', 'sm')} Pinpointing <b id="pinpointHotelName"></b></span>
+        <button class="icon-btn primary" onclick="savePinpoint()">${ico('check', 'sm')}<span>Save</span></button>
+        <button class="icon-btn ghost" onclick="cancelPinpoint()">Cancel</button>
+      </div>
+    </div>
+
+    <div id="map-container" style="height: 66vh;">
+      <div id="leafletMap" style="width: 100%; height: 100%; z-index: 1;"></div>
+    </div>
+    <div class="map-note">
+      ${ico('info', 'sm')}
+      <span>Drag to pan, scroll to zoom. Numbered circles group properties without coordinates — open a hotel and choose <b>Pinpoint</b> to place it precisely.</span>
+    </div>
+  `;
+};
+
+// View 12: Global Search Results
+// The relevance engine (bestScore/hl) already existed but nothing called it —
+// the header search field was inert. This is its consumer.
+views.search = function() {
+  const q = state.searchQuery || '';
+  if (q.trim().length < 2) {
+    return `
+      <div class="page-head"><div class="titles">
+        <span class="eyebrow">Search</span>
+        <h1 class="display sm">Find anything</h1>
+      </div></div>
+      ${emptyState('Type at least two characters', 'Search across hotels, operators, room types and stop-sale remarks.')}`;
+  }
+
+  const hotels = (D.directory || [])
+    .map(d => ({ d, s: bestScore(q, [d.name || '', d.place || '', d.area || '', d.supplier || '', d.board || '']) }))
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 48);
+
+  const operators = (D.operators || [])
+    .map(o => ({ o, s: bestScore(q, [o.name || '', o.market || '', o.type || '', o.channel || '']) }))
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+
+  const rooms = [];
+  (D.hotels || []).forEach(h => {
+    const info = dirIndex()[h.hotelId] || {};
+    (h.rooms || []).forEach(r => {
+      const s = bestScore(q, [r.type || '', info.name || '']);
+      if (s > 0) rooms.push({ h, r, info, s });
+    });
+  });
+  rooms.sort((a, b) => b.s - a.s);
+
+  const stops = (D.stopSales || [])
+    .map(s2 => ({ s2, info: dirIndex()[s2.hotelId] || {}, s: bestScore(q, [s2.room || '', dirIndex()[s2.hotelId]?.name || s2.hotelId || '', s2.remarks || '']) }))
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 30);
+
+  const total = hotels.length + operators.length + rooms.length + stops.length;
+
+  const group = (title, count, body) => !count ? '' : `
+    <div class="sr-group reveal">
+      <div class="sr-head"><span class="t">${title}</span><span class="t">${count}</span><span class="rule-fill"></span></div>
+      ${body}
+    </div>`;
+
+  return `
+    <div class="page-head">
+      <div class="titles">
+        <span class="eyebrow">Search</span>
+        <h1 class="display sm">“${esc(q)}”</h1>
+        <p class="sub">${total} ${total === 1 ? 'match' : 'matches'} across the operations database.</p>
+      </div>
+      <button class="icon-btn ghost" onclick="clearSearch()">${ico('close', 'sm')}<span>Clear</span></button>
+    </div>
+
+    ${!total ? emptyState('No matches', 'Try a shorter term, or check the spelling of the property name.') : ''}
+
+    ${group('Hotels', hotels.length, `<div class="dirgrid">${hotels.map(({ d }) => {
+      const inAllot = D.hotels.some(h => h.hotelId === d.id);
+      return `<div class="hcard ${inAllot ? 'allotin' : ''}" data-hotel="${esc(d.id)}">
+        <div class="hn">${hl(d.name, q)} ${starsHTML(d.stars)}</div>
+        <div class="meta">${esc(d.area || '')}${d.place ? ` · ${esc(d.place)}` : ''}</div>
+        <div class="row">
+          <span class="badge-ui ${d.type === 'Guarantee' ? 'guarantee' : 'allotment'}">${esc(d.type)}</span>
+          ${inAllot ? '<span class="badge-ui available">In Matrix</span>' : ''}
+        </div>
+      </div>`;
+    }).join('')}</div>`)}
+
+    ${group('Operators', operators.length, `<div class="opgrid">${operators.map(({ o }) => {
+      const code = opCodeFor(o.id);
+      return `<div class="opcard" data-op="${esc(o.id)}" style="--op-color: ${code ? opColor(code) : 'var(--accent)'};">
+        <div class="on2">${hl(o.name, q)}</div>
+        <div class="mk">${esc(o.market || 'Generic market')} · ${esc(o.type || 'TO')}</div>
+      </div>`;
+    }).join('')}</div>`)}
+
+    ${group('Room Types', rooms.length, `<div class="table-container"><table class="custom-table"><thead>
+      <tr><th>Room Standard</th><th>Hotel</th><th class="num">Qty</th><th class="num">Remaining</th></tr></thead><tbody>
+      ${rooms.slice(0, 60).map(({ h, r, info }) => `<tr>
+        <td><b>${hl(r.type || '', q)}</b></td>
+        <td><a class="linkish" data-hotel="${esc(h.hotelId)}">${esc(info.name || h.hotelId)}</a></td>
+        <td class="num">${r.count || 0}</td>
+        <td class="num"><span class="badge-ui ${r.remaining ? 'available' : 'not-in-contract'}">${r.remaining || 0}</span></td>
+      </tr>`).join('')}</tbody></table></div>`)}
+
+    ${group('Stop Sales', stops.length, `<div class="table-container"><table class="custom-table"><thead>
+      <tr><th>Hotel</th><th>Quoted As</th><th>Remarks</th></tr></thead><tbody>
+      ${stops.map(({ s2, info }) => `<tr>
+        <td><b>${esc(info.name || s2.hotelId)}</b></td>
+        <td>${hl(s2.room || '—', q)}</td>
+        <td style="color: var(--text-muted); font-size: 12px;">${hl(s2.remarks || '', q)}</td>
+      </tr>`).join('')}</tbody></table></div>`)}
+  `;
+};
+
+/* Calculation Functions */
+function calcStayTax() {
+  const rating = +document.getElementById('stayRating').value;
+  const nights = +document.getElementById('stayNights').value || 0;
+  let rate = 1.5;
+  if (rating === 3) rate = 3.0;
+  if (rating === 4) rate = 7.0;
+  if (rating === 5) rate = 10.0;
+  document.getElementById('stayTaxOut').textContent = `Total Stay Tax: €${(rate * nights).toFixed(2)}`;
+}
+
+function calcSpo() {
+  const gross = +document.getElementById('spoGross').value || 0;
+  const comm = +document.getElementById('spoComm').value || 0;
+  const net = gross * (1 - comm / 100);
+  const margin = gross - net;
+  document.getElementById('spoOut').textContent = `Net stays: €${net.toFixed(2)} &middot; Margin: €${margin.toFixed(2)}`;
+}
+
+function calcSplit() {
+  const total = +document.getElementById('splitTotal').value || 0;
+  const high = +document.getElementById('splitHigh').value || 0;
+  const low = Math.max(0, total - high);
+  document.getElementById('splitOut').textContent = `Low Season: ${low} nights &middot; High Season: ${high} nights`;
+}
+
+function parseRemark(s) {
+  const room0 = (s.room || '').trim(), correct0 = (s.correctRoom || '').trim();
+  if (room0 && correct0) return { room: room0, correctRoom: correct0, kind: 'map' };
+  const raw = (s.remarks || '').trim();
+  if (!raw) return { room: room0, correctRoom: correct0, kind: (room0 || correct0) ? 'map' : 'note' };
+  if (/not\s+(in|under|included)/i.test(raw)) {
+    return { room: room0, correctRoom: 'Not in contract', kind: 'notin' };
+  }
+  return { room: room0, correctRoom: correct0, kind: 'note' };
+}
+
+/* ============================================================
+   PRESENTATION HELPERS
+   ============================================================ */
+
+function emptyState(title, body, iconName) {
+  return `<div class="empty-state">
+    ${ico(iconName || 'search', 'xl')}
+    <div class="es-title">${esc(title)}</div>
+    ${body ? `<div>${esc(body)}</div>` : ''}
+  </div>`;
+}
+
+const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================
+   MOTION LAYER
+   Each routine is idempotent and scoped to a root element so it
+   can be re-run after any partial re-render.
+   ============================================================ */
+
+/* Count numeric values up to their target with an eased ramp. */
+function animateCounters(root) {
+  const els = (root || document).querySelectorAll('[data-count]');
+  els.forEach(el => {
+    const target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (REDUCED_MOTION || target === 0) { el.textContent = target; return; }
+    const dur = 820;
+    const start = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - start) / dur);
+      // easeOutExpo — fast out of the gate, long settle
+      const eased = p === 1 ? 1 : 1 - Math.pow(2, -9 * p);
+      el.textContent = Math.round(target * eased).toLocaleString('en-GB');
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('en-GB');
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* Draw the operator gauges from zero. */
+function animateGauges(root) {
+  const els = (root || document).querySelectorAll('[data-fill]');
+  els.forEach((el, i) => {
+    const pct = parseFloat(el.getAttribute('data-fill')) || 0;
+    if (REDUCED_MOTION) { el.style.width = pct + '%'; return; }
+    el.style.width = '0%';
+    setTimeout(() => { el.style.width = pct + '%'; }, 90 + i * 55);
+  });
+}
+
+/* Reveal panels as they enter the viewport. */
+let revealObserver = null;
+function initReveal(root) {
+  const nodes = (root || document).querySelectorAll('.reveal:not(.in)');
+  if (REDUCED_MOTION) { nodes.forEach(n => n.classList.add('in')); return; }
+  if (!('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+      });
+    }, { root: document.getElementById('viewport'), rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+  }
+  nodes.forEach(n => revealObserver.observe(n));
+}
+
+/* Stamp --i so CSS can stagger children without per-node rules. */
+function stampIndex(root) {
+  const vp = root || document.getElementById('viewport');
+  Array.from(vp.children).forEach((c, i) => c.style.setProperty('--i', i));
+  vp.querySelectorAll('.cascade').forEach(group => {
+    Array.from(group.children).forEach((c, i) => c.style.setProperty('--i', i));
+  });
+  vp.querySelectorAll('tbody.cascade tr').forEach((tr, i) => tr.style.setProperty('--i', Math.min(i, 22)));
+}
+
+/* Slide the indicator behind the active segment of every segmented control. */
+function initSegGlide(root) {
+  (root || document).querySelectorAll('.segmented-control').forEach(sc => {
+    let glide = sc.querySelector('.seg-glide');
+    if (!glide) {
+      glide = document.createElement('span');
+      glide.className = 'seg-glide';
+      sc.insertBefore(glide, sc.firstChild);
+    }
+    const move = () => {
+      const active = sc.querySelector('button.active');
+      if (!active) { glide.classList.remove('ready'); return; }
+      glide.style.width = active.offsetWidth + 'px';
+      glide.style.transform = `translateX(${active.offsetLeft - 2}px)`;
+      glide.classList.add('ready');
+    };
+    requestAnimationFrame(move);
+    sc.querySelectorAll('button').forEach(b => b.addEventListener('mouseenter', () => {
+      glide.style.width = b.offsetWidth + 'px';
+      glide.style.transform = `translateX(${b.offsetLeft - 2}px)`;
+    }));
+    sc.addEventListener('mouseleave', move);
+  });
+}
+
+/* Row + column crosshair for the allotment grid — essential for reading
+   a wide matrix accurately. */
+function initMatrixCrosshair() {
+  const table = document.getElementById('matrixTable');
+  if (!table) return;
+  const clear = () => {
+    table.querySelectorAll('.xrow').forEach(n => n.classList.remove('xrow'));
+    table.querySelectorAll('.xcol').forEach(n => n.classList.remove('xcol'));
+    table.querySelectorAll('.xcell').forEach(n => n.classList.remove('xcell'));
+  };
+  table.addEventListener('mouseover', e => {
+    const td = e.target.closest('td');
+    if (!td || !table.contains(td)) return;
+    clear();
+    const tr = td.closest('tr');
+    if (tr && tr.parentElement.tagName === 'TBODY') tr.classList.add('xrow');
+    const col = td.getAttribute('data-col');
+    if (col !== null) {
+      table.querySelectorAll(`[data-col="${col}"]`).forEach(n => n.classList.add('xcol'));
+      td.classList.add('xcell');
+    }
+  });
+  table.addEventListener('mouseleave', clear);
+}
+
+/* Subtle magnetic pull on toolbar buttons. Capped at 2px — enough to feel
+   responsive, not enough to look like a toy. */
+function initMagnetic(root) {
+  if (REDUCED_MOTION) return;
+  (root || document).querySelectorAll('.icon-btn:not([data-mag])').forEach(btn => {
+    btn.setAttribute('data-mag', '1');
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      btn.style.setProperty('--mx', (dx * 2).toFixed(2) + 'px');
+      btn.style.setProperty('--my', (dy * 1.4).toFixed(2) + 'px');
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.setProperty('--mx', '0px');
+      btn.style.setProperty('--my', '0px');
+    });
+  });
+}
+
+/* ============================================================
+   RENDER PIPELINE
+   ============================================================ */
+
+/* Re-render the current view. Referenced by 13 inline handlers across the
+   views but never defined — every filter and mode switch was inert. */
+function render() {
+  go(state.view, true);
+}
+
+function go(viewName, isRerender) {
+  state.view = viewName;
+
+  document.querySelectorAll('#sidebar nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('data-link') === viewName && viewName !== 'search');
+  });
+
+  const viewport = document.getElementById('viewport');
+  const paint = () => {
+    viewport.classList.remove('leaving', 'entering');
+    if (views[viewName]) {
+      viewport.innerHTML = views[viewName]();
+    } else {
+      viewport.innerHTML = emptyState('View unavailable', `“${viewName}” is not implemented in this build.`, 'info');
+    }
+    if (!isRerender) viewport.scrollTop = 0;
+
+    stampIndex(viewport);
+    // Force a reflow so the entry animation restarts on every paint
+    void viewport.offsetWidth;
+    if (!REDUCED_MOTION) viewport.classList.add('entering');
+
+    animateCounters(viewport);
+    animateGauges(viewport);
+    initReveal(viewport);
+    initSegGlide(viewport);
+    initMagnetic(viewport);
+    initMatrixCrosshair();
+    bindViewEvents();
+
+    if (viewName === 'map') setTimeout(initLeafletMap, 60);
+  };
+
+  if (REDUCED_MOTION) { paint(); return; }
+  // Let the outgoing view settle back before the next one rises in
+  viewport.classList.add('leaving');
+  setTimeout(paint, 130);
+}
+
+/* ============================================================
+   IN-VIEW EVENT BINDING
+   The views render selects and inputs with ids but nothing ever
+   listened to them. Rebound after every paint.
+   ============================================================ */
+function bindViewEvents() {
+  const on = (id, evt, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(evt, fn);
+  };
+
+  // Matrix filters
+  on('mLoc', 'change', e => { state.matrixLoc = e.target.value; render(); });
+  on('mOp', 'change', e => { state.matrixOp = e.target.value; render(); });
+
+  // Directory filters — the text field is debounced so typing stays smooth
+  const dq = document.getElementById('dirQ');
+  if (dq) {
+    let t;
+    dq.addEventListener('input', e => {
+      const v = e.target.value;
+      clearTimeout(t);
+      t = setTimeout(() => {
+        state.dirQ = v;
+        render();
+        const f = document.getElementById('dirQ');
+        if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+      }, 260);
+    });
+  }
+  on('dirArea', 'change', e => { state.dirArea = e.target.value; render(); });
+  on('dirStars', 'change', e => { state.dirStars = e.target.value; render(); });
+  on('dirBoard', 'change', e => { state.dirBoard = e.target.value; render(); });
+
+  // Stop sales filter
+  const sq = document.getElementById('stopQ');
+  if (sq) {
+    let t2;
+    sq.addEventListener('input', e => {
+      const v = e.target.value;
+      clearTimeout(t2);
+      t2 = setTimeout(() => {
+        state.stopQ = v;
+        render();
+        const f = document.getElementById('stopQ');
+        if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+      }, 260);
+    });
+  }
+
+  // Peak override entry via Enter
+  on('peakInput', 'keydown', e => { if (e.key === 'Enter') addPeak(); });
+
+  // Seat calendar day selection — repaints only the detail panel
+  document.querySelectorAll('[data-flday]').forEach(cell => {
+    cell.addEventListener('click', () => {
+      state.flDay = +cell.getAttribute('data-flday');
+      document.querySelectorAll('[data-flday]').forEach(c => c.classList.remove('active'));
+      cell.classList.add('active');
+      const panel = document.getElementById('flDetailPanel');
+      if (panel) {
+        panel.innerHTML = flDayDetail();
+        panel.style.animation = 'none';
+        void panel.offsetWidth;
+        if (!REDUCED_MOTION) panel.style.animation = 'fadeUp var(--dur-3) var(--ease-out)';
+      }
+    });
+  });
+
+  // Copy-to-clipboard fields
+  document.querySelectorAll('.copyable').forEach(el => {
+    el.addEventListener('click', () => {
+      const val = el.getAttribute('data-copy') || el.textContent.trim();
+      const done = () => {
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 1300);
+        toast('Copied ' + val, 'check');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(() => toast('Could not access the clipboard'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = val; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { toast('Could not copy'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Flash the tool outputs when a calculator result changes
+  document.querySelectorAll('.tool-card input, .tool-card select').forEach(el => {
+    el.addEventListener('change', () => {
+      const out = el.closest('.tool-card').querySelector('.output-val');
+      if (!out || REDUCED_MOTION) return;
+      out.classList.remove('flash');
+      void out.offsetWidth;
+      out.classList.add('flash');
+    });
+  });
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function runSearch(q) {
+  state.searchQuery = q;
+  const clr = document.getElementById('clr');
+  if (clr) clr.style.display = q ? 'block' : 'none';
+  if (q.trim().length >= 2) {
+    go('search', state.view === 'search');
+  } else if (state.view === 'search') {
+    go('dashboard');
+  }
+}
+
+function clearSearch() {
+  const f = document.getElementById('q');
+  if (f) f.value = '';
+  state.searchQuery = '';
+  const clr = document.getElementById('clr');
+  if (clr) clr.style.display = 'none';
+  go('dashboard');
+}
+
+/* ============================================================
+   EXPORT / IMPORT
+   ============================================================ */
+
+function downloadBlob(filename, text, mime) {
+  const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function csvCell(v) {
+  const s = v == null ? '' : String(v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+/* Export the allotment matrix, honouring the active filters. */
+function exportRooming() {
+  const rows = [];
+  rows.push(['Hotel', 'Region', 'Stars', 'Room Type', 'Pax', 'Total Rooms', ...OPS.map(o => opName(o)), 'Remaining']);
+
+  const filtered = D.hotels.filter(h => {
+    const info = dirIndex()[h.hotelId] || {};
+    if (state.matrixLoc && (info.place || '') !== state.matrixLoc) return false;
+    if (state.matrixOp && (h.byOp[state.matrixOp] || 0) <= 0) return false;
+    return true;
+  });
+
+  if (!filtered.length) { toast('Nothing to export under the current filters'); return; }
+
+  filtered.forEach(h => {
+    const info = dirIndex()[h.hotelId] || {};
+    (h.rooms || []).forEach(r => {
+      rows.push([
+        info.name || h.hotelId,
+        info.place || info.area || '',
+        info.stars || '',
+        r.type || '',
+        r.pax || '',
+        r.count || 0,
+        ...OPS.map(o => (r.byOp && r.byOp[o]) || 0),
+        r.remaining || 0
+      ]);
+    });
+  });
+
+  const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const stamp = new Date().toISOString().slice(0, 10);
+  // BOM so Excel opens UTF-8 Greek place names correctly
+  downloadBlob(`allotment-matrix-${stamp}.csv`, '\ufeff' + csv, 'text/csv;charset=utf-8');
+  toast(`Exported ${rows.length - 1} room rows`, 'check');
+}
+
+function exportDatabase() {
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadBlob(`crete-dmc-database-${stamp}.json`, JSON.stringify(D, null, 2), 'application/json');
+  toast('Database exported', 'check');
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  const dz = document.getElementById('dropZone');
+  if (dz) dz.classList.add('over');
+}
+
+function handleDragLeave(e) {
+  e.preventDefault();
+  const dz = document.getElementById('dropZone');
+  if (dz) dz.classList.remove('over');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  const dz = document.getElementById('dropZone');
+  if (dz) dz.classList.remove('over');
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) ingestFile(file);
+}
+
+function handleFileSelect(e) {
+  const file = e.target.files && e.target.files[0];
+  if (file) ingestFile(file);
+}
+
+/* The SheetJS bundle is ~270 KB, so it is fetched only when a spreadsheet is
+   actually dropped. The service worker precaches it, so this still resolves
+   offline after the first successful load. */
+let xlsxLoader = null;
+function loadXlsxParser() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (xlsxLoader) return xlsxLoader;
+  xlsxLoader = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/xlsx.mini.min.js';
+    s.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error('parser loaded but XLSX global is missing'));
+    s.onerror = () => reject(new Error('could not load vendor/xlsx.mini.min.js'));
+    document.head.appendChild(s);
+  });
+  return xlsxLoader;
+}
+
+/* Holds a parsed-but-unapplied import between preview and confirmation. */
+let pendingImport = null;
+
+function ingestFile(file) {
+  const name = (file.name || '').toLowerCase();
+  if (/\.xlsx?$/.test(name)) return ingestWorkbook(file);
+  if (/\.json$/.test(name)) return ingestJson(file);
+  toast('Unsupported file — drop an .xlsx workbook or a .json export');
+}
+
+function importStatus(html) {
+  const el = document.getElementById('importReport');
+  if (el) el.innerHTML = html;
+}
+
+function ingestJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let parsed;
+    try { parsed = JSON.parse(reader.result); }
+    catch (err) { toast('That file is not valid JSON'); return; }
+    stageImport(parsed, { source: file.name, used: ['Complete JSON database'], counts: {}, addedHotels: [], warnings: [], ambiguous: [] });
+  };
+  reader.onerror = () => toast('Could not read that file');
+  reader.readAsText(file);
+}
+
+function ingestWorkbook(file) {
+  if (typeof XlsxImport === 'undefined') {
+    toast('Import pipeline missing — rebuild with xlsx_import.js present');
+    return;
+  }
+  importStatus(`<div class="panel" style="margin-top:18px;"><div class="panel-title">${ico('clock', 'sm')} Reading workbook</div>
+    <div class="skeleton" style="height:11px;width:62%;margin-bottom:9px;"></div>
+    <div class="skeleton" style="height:11px;width:41%;"></div></div>`);
+
+  loadXlsxParser()
+    .then(XLSX => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { resolve(XlsxImport.importWorkbook(XLSX, new Uint8Array(reader.result), D)); }
+        catch (err) { reject(err); }
+      };
+      reader.onerror = () => reject(new Error('could not read the file'));
+      reader.readAsArrayBuffer(file);
+    }))
+    .then(out => {
+      out.report.source = file.name;
+      stageImport(out.data, out.report);
+    })
+    .catch(err => {
+      importStatus(`<div class="panel" style="margin-top:18px;border-color:color-mix(in srgb, var(--danger) 32%, transparent);">
+        <div class="panel-title" style="color:var(--danger);">${ico('info', 'sm')} Import failed</div>
+        <div style="font-size:12.5px;color:var(--text-muted);">${esc(err.message || String(err))}</div></div>`);
+      toast('Import failed');
+    });
+}
+
+/* Validates and previews. Nothing touches the live database until applyImport. */
+function stageImport(data, report) {
+  if (typeof validateData !== 'undefined') {
+    const res = validateData(data);
+    if (!res.valid) {
+      importStatus(`<div class="panel" style="margin-top:18px;border-color:color-mix(in srgb, var(--danger) 32%, transparent);">
+        <div class="panel-title" style="color:var(--danger);">${ico('info', 'sm')} Rejected — ${res.errors.length} validation ${res.errors.length === 1 ? 'error' : 'errors'}</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+          ${res.errors.slice(0, 8).map(e => '· ' + esc(e)).join('<br>')}
+          ${res.errors.length > 8 ? `<br><i>…and ${res.errors.length - 8} more.</i>` : ''}
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:12px;">The working database was left untouched.</div>
+      </div>`);
+      toast('Import rejected — see the report');
+      return;
+    }
+  }
+
+  pendingImport = data;
+
+  // Compare against what is live so the operator sees the delta, not just totals
+  const tally = d => {
+    let rooms = 0;
+    (d.hotels || []).forEach(h => (h.rooms || []).forEach(r => {
+      Object.keys(r.byOp || {}).forEach(k => { rooms += r.byOp[k] || 0; });
+    }));
+    return {
+      allotted: rooms,
+      hotels: (d.hotels || []).length,
+      directory: (d.directory || []).length,
+      stopSales: (d.stopSales || []).length,
+      exclusivities: (d.exclusivities || []).length,
+      contacts: (d.contacts || []).length,
+      flights: (d.flights || []).length
+    };
+  };
+  const before = tally(D), after = tally(data);
+  const rows = [
+    ['Rooms allotted', before.allotted, after.allotted],
+    ['Allotment hotels', before.hotels, after.hotels],
+    ['Directory properties', before.directory, after.directory],
+    ['Stop sales', before.stopSales, after.stopSales],
+    ['Exclusivities', before.exclusivities, after.exclusivities],
+    ['Flight programmes', before.flights, after.flights],
+    ['Contacts', before.contacts, after.contacts]
+  ];
+
+  const delta = (a, b) => {
+    if (a === b) return '<span style="color:var(--text-faint);">no change</span>';
+    const d = b - a;
+    const col = d > 0 ? 'var(--success)' : 'var(--warn)';
+    return `<span style="color:${col};font-weight:550;">${d > 0 ? '+' : ''}${d}</span>`;
+  };
+
+  importStatus(`
+    <div class="panel" style="margin-top:18px;">
+      <div class="panel-title">${ico('check', 'sm')} Ready to apply <span class="count">${esc(report.source || 'workbook')}</span></div>
+      <div class="table-container" style="margin-bottom:0;">
+        <table class="custom-table">
+          <thead><tr><th>Measure</th><th class="num">Current</th><th class="num">Imported</th><th class="num">Change</th></tr></thead>
+          <tbody>
+            ${rows.map(([label, a, b]) => `<tr><td>${label}</td><td class="num">${a}</td><td class="num"><b>${b}</b></td><td class="num">${delta(a, b)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${report.used && report.used.length ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:14px;">Sheets read: ${report.used.map(esc).join(' · ')}</div>` : ''}
+      ${report.addedHotels && report.addedHotels.length ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:7px;">${report.addedHotels.length} new director${report.addedHotels.length === 1 ? 'y entry' : 'y entries'} will be created: ${report.addedHotels.slice(0, 6).map(esc).join(', ')}${report.addedHotels.length > 6 ? '…' : ''}</div>` : ''}
+
+      ${report.ambiguous && report.ambiguous.length ? `
+      <div class="panel" style="margin:16px 0 0;border-color:color-mix(in srgb, var(--warn) 30%, transparent);background:color-mix(in srgb, var(--warn-light) 50%, var(--card));">
+        <div class="eyebrow" style="color:var(--warn);margin-bottom:8px;">${report.ambiguous.length} ambiguous hotel ${report.ambiguous.length === 1 ? 'name' : 'names'} — verify these</div>
+        <div style="font-size:11.5px;color:var(--text-2);line-height:1.75;">
+          ${report.ambiguous.map(a => `· “${esc(a.sheetName)}” matched <b>${esc(a.matched)}</b>; could also be ${a.alternatives.map(esc).join(' or ')}`).join('<br>')}
+        </div>
+      </div>` : ''}
+
+      ${report.warnings && report.warnings.length ? `
+      <div style="font-size:11.5px;color:var(--text-muted);margin-top:14px;line-height:1.7;">
+        ${report.warnings.map(w => '⚠ ' + esc(w)).join('<br>')}
+      </div>` : ''}
+
+      <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;">
+        <button class="icon-btn primary" onclick="applyImport()">${ico('check', 'sm')}<span>Apply import</span></button>
+        <button class="icon-btn ghost" onclick="cancelImport()">Discard</button>
+      </div>
+    </div>`);
+
+  initMagnetic(document.getElementById('importReport'));
+  toast('Workbook parsed — review and apply', 'check');
+}
+
+function applyImport() {
+  if (!pendingImport) { toast('Nothing staged to apply'); return; }
+  if (!confirm('Replace the working database with the imported data?\n\nAny unsaved local edits will be lost. Export the current database first if you need a copy.')) return;
+  D = pendingImport;
+  pendingImport = null;
+  clearDirCache();
+  recompute();
+  saveData();
+  go('dashboard');
+  toast('Database imported', 'check');
+}
+
+function cancelImport() {
+  pendingImport = null;
+  importStatus('');
+  toast('Import discarded');
+}
+
+/* ============================================================
+   PEAK POINT DIRECT-BOOKING OVERRIDES
+   ============================================================ */
+function addPeak() {
+  const input = document.getElementById('peakInput');
+  if (!input) return;
+  const raw = input.value.trim();
+  if (!raw) { toast('Enter a hotel name or ID first'); return; }
+
+  let id = null;
+  if (dirIndex()[raw]) id = raw;
+  if (!id) {
+    const hit = dirInfo(raw);
+    if (hit) id = hit.id;
+  }
+  if (!id) {
+    const scored = (D.directory || [])
+      .map(d => ({ d, s: bestScore(raw, [d.name || '']) }))
+      .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+    if (scored.length) id = scored[0].d.id;
+  }
+  if (!id) { toast(`No property matched “${raw}”`); return; }
+
+  D.peakOpened = D.peakOpened || [];
+  if (D.peakOpened.includes(id)) { toast('That property is already an override'); return; }
+
+  D.peakOpened.push(id);
+  saveData();
+  render();
+  toast(`Added ${dirIndex()[id]?.name || id}`, 'check');
+}
+
+function removePeak(index) {
+  if (!D.peakOpened || index < 0 || index >= D.peakOpened.length) return;
+  const removed = D.peakOpened[index];
+  D.peakOpened.splice(index, 1);
+  saveData();
+  render();
+  toast(`Removed ${dirIndex()[removed]?.name || removed}`);
+}
+
+function hotelDrawer(hotelId) {
+  const h = D.hotels.find(x => x.hotelId === hotelId);
+  if (!h) return;
+  const info = dirIndex()[hotelId] || {};
+  const name = info.name || hotelId;
+  
+  const ex = exclFor(hotelId);
+  const stops = stopFor(hotelId);
+  const guarOps = (D.operators || []).filter(o => (o.guarantyHotels || []).includes(hotelId));
+
+  const roomsRows = h.rooms.map(r => {
+    const ops = Object.entries(r.byOp).map(([o, c]) => `
+      <span class="badge-ui" style="background: color-mix(in srgb, ${opColor(o)} 12%, transparent); color: ${opColor(o)}; border-color: color-mix(in srgb, ${opColor(o)} 30%, transparent);">${esc(OPF[o] || o)} ${c}</span>`).join(' ');
+    return `
+      <tr>
+        <td><b>${esc(r.type)}</b>${r.pax ? ` <span style="color:var(--text-faint); font-size:10.5px;">&middot; ${r.pax}p</span>` : ''}</td>
+        <td class="num">${r.count}</td>
+        <td>${ops || '<span style="color:var(--text-faint)">—</span>'}</td>
+        <td class="num"><span class="badge-ui ${r.remaining ? 'available' : 'not-in-contract'}">${r.remaining}</span></td>
+      </tr>`;
+  }).join('');
+
+  const stopRows = stops.map(s => {
+    const p = parseRemark(s);
+    return `<tr>
+      <td>${esc(p.room) || '<span style="color:var(--text-faint)">—</span>'}</td>
+      <td>${p.kind === 'notin' ? '<span class="badge-ui not-in-contract">Not in contract</span>' : (p.correctRoom ? `<span class="badge-ui available">${esc(p.correctRoom)}</span>` : '<span style="color:var(--text-faint)">—</span>')}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('drawerBody').innerHTML = `
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px;">
+      <div style="min-width: 0;">
+        <span class="eyebrow">${esc(info.type || 'Property')}</span>
+        <h3 class="display" style="font-size: 27px;">${esc(name)}</h3>
+        ${info.stars ? `<div style="margin-top: 8px;">${starsHTML(info.stars)}</div>` : ''}
+      </div>
+      <button class="close-btn" onclick="closeDrawer()" title="Close">${ico('close', 'sm')}</button>
+    </div>
+
+    <div class="panel" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+      <div style="min-width: 0;">
+        <div class="eyebrow" style="margin-bottom: 6px;">Location</div>
+        <div style="font-weight: 500;">${esc(info.place || info.area || 'Region not recorded')}</div>
+        ${info.lat && info.lng ? `<div style="font-size: 10.5px; color: var(--text-faint); margin-top: 3px; font-variant-numeric: tabular-nums;">${info.lat.toFixed(4)}, ${info.lng.toFixed(4)}</div>` : ''}
+      </div>
+      <button class="icon-btn" onclick="startPinpointing('${esc(hotelId)}')" title="Set this hotel's exact position on the map">
+        ${ico('pin', 'sm')}<span>Pinpoint</span>
+      </button>
+    </div>
+
+    <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 22px;">
+      <div class="kpi-card" style="cursor: default; padding: 16px;">
+        <div class="label">Rooms</div>
+        <div class="value" style="font-size: 30px; margin-top: 9px;">${h.totalRooms || h.allot || 0}</div>
+      </div>
+      <div class="kpi-card" style="cursor: default; padding: 16px;">
+        <div class="label">Allotted</div>
+        <div class="value" style="font-size: 30px; margin-top: 9px;">${h.allot || 0}</div>
+      </div>
+      <div class="kpi-card" style="cursor: default; padding: 16px;">
+        <div class="label">Remaining</div>
+        <div class="value" style="font-size: 30px; margin-top: 9px; color: ${(h.rooms || []).reduce((a, r) => a + (r.remaining || 0), 0) ? 'var(--success)' : 'var(--text-faint)'};">${(h.rooms || []).reduce((a, r) => a + (r.remaining || 0), 0)}</div>
+      </div>
+    </div>
+
+    ${ex ? `
+      <div class="panel op-coded" style="--op-color: var(--success);">
+        <div class="eyebrow" style="color: var(--success); margin-bottom: 5px;">Exclusivity active</div>
+        <div style="font-weight: 500;">Dedicated to ${esc(opName(ex.operatorId))}</div>
+      </div>` : ''}
+
+    ${guarOps.length ? `
+      <div class="panel op-coded" style="--op-color: var(--warn);">
+        <div class="eyebrow" style="color: var(--warn); margin-bottom: 7px;">Guaranty block</div>
+        <div class="favorites-bar">${guarOps.map(o => `<span class="badge-ui guarantee">${esc(o.name)}</span>`).join('')}</div>
+      </div>` : ''}
+
+    <div class="panel flush">
+      <div class="panel-title" style="margin: 0; padding: 18px 20px 14px;">${ico('matrix', 'sm')} Rooms Breakdown <span class="count">${h.rooms.length} types</span></div>
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr><th>Room Standard</th><th class="num">Qty</th><th>Operators</th><th class="num">Rem</th></tr>
+          </thead>
+          <tbody>${roomsRows}</tbody>
+        </table>
+      </div>
+    </div>
+
+    ${stopRows ? `
+    <div class="panel flush">
+      <div class="panel-title" style="margin: 0; padding: 18px 20px 14px; color: var(--danger);">${ico('stop', 'sm')} Stop Sales <span class="count">${stops.length}</span></div>
+      <div class="table-container">
+        <table class="custom-table">
+          <thead><tr><th>Quoted As</th><th>Contract Standard</th></tr></thead>
+          <tbody>${stopRows}</tbody>
+        </table>
+      </div>
+    </div>` : ''}
+  `;
+  document.getElementById('drawer').classList.add('open');
+  animateCounters(document.getElementById('drawerBody'));
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+}
+
+let toastTimer = null;
+function toast(msg, iconName) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    document.body.appendChild(el);
+  }
+  el.innerHTML = (iconName ? ico(iconName, 'sm') : '') + '<span></span>';
+  el.querySelector('span').textContent = msg;
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* Command Palette Actions */
+function showCmdk() {
+  const overlay = document.getElementById('cmdk');
+  overlay.classList.add('open');
+  // Two frames so the transition has a starting state to animate from
+  requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('shown')));
+  const input = document.getElementById('cmdkIn');
+  input.value = '';
+  input.focus();
+  renderCmdk('');
+}
+
+function closeCmdk() {
+  const overlay = document.getElementById('cmdk');
+  overlay.classList.remove('shown');
+  setTimeout(() => overlay.classList.remove('open'), REDUCED_MOTION ? 0 : 200);
+}
+
+/* Arrow-key navigation through the palette results. */
+function moveCmdkSelection(delta) {
+  const items = Array.from(document.querySelectorAll('#cmdkList .cmdk-item'));
+  if (!items.length) return;
+  let idx = items.findIndex(i => i.classList.contains('selected'));
+  if (idx < 0) idx = 0;
+  items[idx].classList.remove('selected');
+  const next = (idx + delta + items.length) % items.length;
+  items[next].classList.add('selected');
+  items[next].scrollIntoView({ block: 'nearest' });
+}
+
+function runCmdkSelection() {
+  const sel = document.querySelector('#cmdkList .cmdk-item.selected');
+  if (sel) sel.click();
+}
+
+function renderCmdk(q) {
+  const list = document.getElementById('cmdkList');
+  const normQ = q.toLowerCase().trim();
+  
+  const items = [
+    { name: 'Dashboard', meta: 'Season overview and totals', view: 'dashboard', icon: 'dashboard' },
+    { name: 'Allotment Matrix', meta: 'Rooms by operator and hotel', view: 'matrix', icon: 'matrix' },
+    { name: 'Hotel Directory', meta: 'All contracted properties', view: 'hotels', icon: 'hotel' },
+    { name: 'Operator Profiles', meta: 'Markets, channels and volume', view: 'operators', icon: 'operators' },
+    { name: 'Stop Sales', meta: 'Restrictions and room mapping', view: 'stop', icon: 'stop' },
+    { name: 'Exclusivities', meta: 'Operator-dedicated properties', view: 'excl', icon: 'excl' },
+    { name: 'Flights & Rotations', meta: 'Charter timeline and seat calendar', view: 'flights', icon: 'flight' },
+    { name: 'Interactive Map', meta: 'Locate and pinpoint hotels', view: 'map', icon: 'map' },
+    { name: 'Desk Tools', meta: 'Tax, markup and season calculators', view: 'tools', icon: 'tools' },
+    { name: 'Reps & Contacts', meta: 'On-island support numbers', view: 'contacts', icon: 'contacts' },
+    { name: 'Import & Merge', meta: 'Replace the working database', view: 'import', icon: 'import' }
+  ];
+
+  const rows = [];
+  items.forEach(x => {
+    if (!normQ || x.name.toLowerCase().includes(normQ) || x.meta.toLowerCase().includes(normQ)) {
+      rows.push({ icon: x.icon, name: x.name, meta: x.meta, type: 'View', act: `go('${x.view}')` });
+    }
+  });
+
+  /* Hotels are searchable straight from the palette, scored by the
+     existing relevance engine rather than a plain substring match. */
+  if (normQ.length >= 2) {
+    (D.directory || [])
+      .map(d => ({ d, s: bestScore(normQ, [d.name || '', d.place || '', d.area || '', d.supplier || '']) }))
+      .filter(x => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 8)
+      .forEach(({ d }) => {
+        const inAllot = D.hotels.some(h => h.hotelId === d.id);
+        rows.push({
+          icon: 'hotel',
+          name: d.name,
+          meta: [d.place || d.area, d.type].filter(Boolean).join(' · '),
+          type: inAllot ? 'Hotel' : 'Directory',
+          // Strip quotes and backslashes — this string lands inside an inline
+          // onclick delimited by double quotes, as a JS literal in single ones.
+          act: inAllot
+            ? `hotelDrawer('${esc(d.id)}')`
+            : `state.dirQ='${esc((d.name || '').replace(/['"\\]/g, ''))}'; go('hotels')`
+        });
+      });
+  }
+
+  list.innerHTML = rows.map((x, idx) => `
+    <div class="cmdk-item ${idx === 0 ? 'selected' : ''}" data-act="${esc(x.act)}" onclick="${x.act}; closeCmdk();">
+      <div class="icon">${ico(x.icon, 'sm')}</div>
+      <div style="min-width: 0;">
+        <div class="name">${hl(x.name, normQ)}</div>
+        <div class="meta">${esc(x.meta)}</div>
+      </div>
+      <div class="type">${esc(x.type)}</div>
+    </div>`).join('') || `<div style="padding: 26px; text-align: center; color: var(--text-muted); font-size: 12.5px;">Nothing matched “${esc(q)}”.</div>`;
+}
+
+/* ================= Leaflet Map Integration ================= */
+let leafletMapInstance = null;
+let mapMarkersList = [];
+let pinpointTempMarker = null;
+let pinpointCoords = null;
+
+// Initial coordinates (Crete center)
+const CRETE_CENTER_LAT = 35.24;
+const CRETE_CENTER_LNG = 24.80;
+const CRETE_DEFAULT_ZOOM = 9;
+
+/* Map pins share the console's palette rather than default marker blue. */
+const PIN_COLORS = {
+  pinpoint: '#8a6a3e',  // bronze — the pin being placed
+  inMatrix: '#4a6b4f',  // sage — property carries an allotment
+  directory: '#7a7368'  // warm grey — directory only
+};
+
+/* Teardrop pin, drawn to match the 1.5px stroke icon family. */
+function mapPinSVG(fill) {
+  return `<svg width="24" height="40" viewBox="0 0 24 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 1.1c-6 0-10.9 4.9-10.9 10.9 0 8.2 10.9 26.6 10.9 26.6s10.9-18.4 10.9-26.6C22.9 6 18 1.1 12 1.1z"
+          fill="${fill}" stroke="#fdfbf7" stroke-width="1.6"/>
+    <circle cx="12" cy="11.7" r="3.5" fill="#fdfbf7" opacity="0.92"/>
+  </svg>`;
+}
+
+function initLeafletMap() {
+  const mapDiv = document.getElementById('leafletMap');
+  if (!mapDiv) return;
+
+  // Destroy previous map instance if it exists
+  if (leafletMapInstance) {
+    leafletMapInstance.remove();
+    leafletMapInstance = null;
+  }
+
+  // Create new Leaflet map instance
+  leafletMapInstance = L.map('leafletMap', {
+    center: [CRETE_CENTER_LAT, CRETE_CENTER_LNG],
+    zoom: CRETE_DEFAULT_ZOOM,
+    zoomControl: true
+  });
+
+  // Load OpenStreetMap tiles (same URL as their custom map)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(leafletMapInstance);
+
+  // If a pinpoint is in progress, bind the click listener
+  if (state.pinpointHotelId) {
+    showPinpointBanner();
+    leafletMapInstance.on('click', onMapClickForPinpoint);
+    leafletMapInstance.getContainer().style.cursor = 'crosshair';
+  } else {
+    hidePinpointBanner();
+  }
+
+  // Render markers (areas and individual hotels)
+  renderMapMarkers();
+}
+
+function showPinpointBanner() {
+  const banner = document.getElementById('mapPinpointBanner');
+  const nameSpan = document.getElementById('pinpointHotelName');
+  if (banner && nameSpan) {
+    const dirEntry = dirIndex()[state.pinpointHotelId];
+    nameSpan.textContent = dirEntry ? dirEntry.name : state.pinpointHotelId;
+    banner.style.display = 'flex';
+  }
+}
+
+function hidePinpointBanner() {
+  const banner = document.getElementById('mapPinpointBanner');
+  if (banner) banner.style.display = 'none';
+}
+
+function onMapClickForPinpoint(e) {
+  const { lat, lng } = e.latlng;
+  setTemporaryPinpointMarker(lat, lng);
+}
+
+function setTemporaryPinpointMarker(lat, lng) {
+  pinpointCoords = { lat, lng };
+
+  // Create SVG pin icon for individual hotel pinpoint
+  const svgIcon = L.divIcon({
+    html: mapPinSVG(PIN_COLORS.pinpoint),
+    className: 'leaflet-hotel-svg-pin',
+    iconSize: [24, 40],
+    iconAnchor: [12, 40],
+    popupAnchor: [0, -40]
+  });
+
+  if (pinpointTempMarker) {
+    pinpointTempMarker.setLatLng([lat, lng]);
+  } else {
+    pinpointTempMarker = L.marker([lat, lng], { icon: svgIcon, draggable: true }).addTo(leafletMapInstance);
+    pinpointTempMarker.on('dragend', function(e) {
+      const pos = pinpointTempMarker.getLatLng();
+      pinpointCoords = { lat: pos.lat, lng: pos.lng };
+    });
+  }
+
+  pinpointTempMarker.bindPopup("<b>Pinpoint position</b><br>Drag me to adjust or click Save above.").openPopup();
+}
+
+function savePinpoint() {
+  if (!state.pinpointHotelId || !pinpointCoords) {
+    toast('Please click on the map to set a location.');
+    return;
+  }
+
+  // Update in directory
+  const dirEntry = dirIndex()[state.pinpointHotelId];
+  if (dirEntry) {
+    dirEntry.lat = parseFloat(pinpointCoords.lat.toFixed(6));
+    dirEntry.lng = parseFloat(pinpointCoords.lng.toFixed(6));
+    
+    // Update also in hotels array if it exists
+    const h = D.hotels.find(x => x.hotelId === state.pinpointHotelId);
+    if (h) {
+      h.lat = dirEntry.lat;
+      h.lng = dirEntry.lng;
+    }
+    
+    saveData();
+    toast(`Location saved for ${dirEntry.name}!`);
+  }
+
+  // Clear state
+  cancelPinpoint();
+}
+
+function cancelPinpoint() {
+  state.pinpointHotelId = null;
+  pinpointCoords = null;
+  if (pinpointTempMarker) {
+    pinpointTempMarker.remove();
+    pinpointTempMarker = null;
+  }
+  if (leafletMapInstance) {
+    leafletMapInstance.off('click', onMapClickForPinpoint);
+    leafletMapInstance.getContainer().style.cursor = '';
+  }
+  hidePinpointBanner();
+  render();
+}
+
+function startPinpointing(hotelId) {
+  closeDrawer();
+  state.pinpointHotelId = hotelId;
+  go('map');
+  toast('Click on the map to set the exact hotel location.');
+}
+
+function renderMapMarkers() {
+  if (!leafletMapInstance) return;
+
+  // Clear existing markers
+  mapMarkersList.forEach(m => m.remove());
+  mapMarkersList = [];
+
+  // Group directory hotels by places
+  const P = (D.places && D.places.places) || {};
+  const byPlaceKey = {};
+  
+  // 1. Plot individually pinpointed hotels
+  D.directory.forEach(d => {
+    if (d.lat && d.lng) {
+      const inAllot = D.hotels.some(h => h.hotelId === d.id);
+      
+      const svgIcon = L.divIcon({
+        html: mapPinSVG(inAllot ? PIN_COLORS.inMatrix : PIN_COLORS.directory),
+        className: 'leaflet-hotel-svg-pin',
+        iconSize: [24, 40],
+        iconAnchor: [12, 40],
+        popupAnchor: [0, -40]
+      });
+
+      const hasAllot = inAllot;
+      const popupHtml = `
+        <div style="text-align: left;">
+          <h4 style="margin: 0 0 5px;">${esc(d.name)} ${starsHTML(d.stars)}</h4>
+          <p style="margin: 0 0 8px; font-size: 11px; color: var(--text-muted);">${esc(d.place || d.area || '')}${d.supplier ? ` &middot; ${esc(d.supplier)}` : ''}</p>
+          <span class="badge-ui ${d.type === 'Guarantee' ? 'guarantee' : 'allotment'}">${esc(d.type)}</span>
+          ${hasAllot ? `<button class="icon-btn primary" style="margin-top: 10px; width: 100%;" onclick="hotelDrawer('${esc(d.id)}'); leafletMapInstance.closePopup();">View details</button>` : ''}
+        </div>
+      `;
+
+      const m = L.marker([d.lat, d.lng], { icon: svgIcon }).addTo(leafletMapInstance);
+      m.bindPopup(popupHtml);
+      mapMarkersList.push(m);
+    } else {
+      // If not individually pinpointed, group it under its place/town
+      const placeName = d.place || 'Unknown';
+      if (!byPlaceKey[placeName]) {
+        byPlaceKey[placeName] = {
+          name: placeName,
+          hotels: [],
+          lat: P[placeName] ? P[placeName].lat : null,
+          lng: P[placeName] ? P[placeName].lng : null
+        };
+      }
+      byPlaceKey[placeName].hotels.push(d);
+    }
+  });
+
+  // 2. Plot area-level markers (town centers) with counts of non-pinpointed hotels
+  Object.values(byPlaceKey).forEach(place => {
+    if (place.lat && place.lng && place.hotels.length > 0) {
+      const count = place.hotels.length;
+      
+      // Dynamic marker size based on hotel count
+      const sz = Math.round(24 + 16 * Math.min(count / 10, 1));
+      
+      const svgIcon = L.divIcon({
+        html: `<div class="area-count" style="font-size: ${Math.max(10, Math.round(sz * 0.38))}px;">${count}</div>`,
+        className: 'leaflet-area-count-marker',
+        iconSize: [sz, sz],
+        iconAnchor: [sz / 2, sz / 2],
+        popupAnchor: [0, -sz / 2]
+      });
+
+      const listHtml = place.hotels.slice(0, 25).map(d => {
+        const inA = D.hotels.some(h => h.hotelId === d.id);
+        return `
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border);">
+            <span class="linkish" style="font-weight: 500; color: ${inA ? 'var(--success)' : 'var(--text)'};" onclick="hotelDrawer('${esc(d.id)}'); leafletMapInstance.closePopup();">${esc(d.name)}</span>
+            <span class="badge-ui ${d.type === 'Guarantee' ? 'guarantee' : 'allotment'}" style="font-size: 8.5px;">${esc(d.type)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const popupHtml = `
+        <div style="text-align: left; width: 232px;">
+          <h4 style="margin: 0 0 5px;">${esc(place.name)}</h4>
+          <p style="margin: 0 0 9px; font-size: 11px; color: var(--text-muted);">${count} ${count === 1 ? 'property' : 'properties'} without exact coordinates</p>
+          <div style="max-height: 184px; overflow-y: auto; padding-right: 4px;">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+
+      const m = L.marker([place.lat, place.lng], { icon: svgIcon }).addTo(leafletMapInstance);
+      m.bindPopup(popupHtml);
+      mapMarkersList.push(m);
+    }
+  });
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+const THEME_KEY = 'CRETE_DMC_THEME';
+
+function applyTheme(theme, persist) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'slate-dark' ? '#0f0d0b' : '#171613');
+  const sw = document.getElementById('darkModeSwitch');
+  if (sw) sw.checked = theme === 'slate-dark';
+  if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+}
+
+function initTheme() {
+  let theme = null;
+  try { theme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (!theme) {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    theme = prefersDark ? 'slate-dark' : 'slate-light';
+  }
+  applyTheme(theme, false);
+}
+initTheme();
+
+/* Event Binding & Startup hooks */
+document.addEventListener('DOMContentLoaded', () => {
+  D = loadData();
+  clearDirCache();
+  recompute();
+  applyTheme(document.documentElement.getAttribute('data-theme'), false);
+  go('dashboard');
+  initMagnetic(document);
+
+  // Sidebar link clicks
+  document.querySelectorAll('#sidebar nav a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const link = e.currentTarget.getAttribute('data-link');
+      if (link) go(link);
+    });
+  });
+
+  // Hot link click delegations
+  document.addEventListener('click', (e) => {
+    // Never let a delegated handler swallow clicks inside the palette
+    if (e.target.closest('.cmdk-item')) return;
+    const hotelLink = e.target.closest('[data-hotel]');
+    if (hotelLink) {
+      hotelDrawer(hotelLink.getAttribute('data-hotel'));
+      return;
+    }
+    const opLink = e.target.closest('[data-op]');
+    if (opLink) {
+      state.op = opLink.getAttribute('data-op');
+      go('operators');
+      return;
+    }
+  });
+
+  // Dismiss the drawer by clicking the scrim
+  document.getElementById('drawer').addEventListener('click', (e) => {
+    if (e.target.id === 'drawer') closeDrawer();
+  });
+  document.getElementById('cmdk').addEventListener('click', (e) => {
+    if (e.target.id === 'cmdk') closeCmdk();
+  });
+
+  // Header search
+  const qEl = document.getElementById('q');
+  let qTimer;
+  qEl.addEventListener('input', (e) => {
+    const v = e.target.value;
+    document.getElementById('clr').style.display = v ? 'block' : 'none';
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => {
+      runSearch(v);
+      const f = document.getElementById('q');
+      if (f && document.activeElement !== f) f.focus();
+    }, 280);
+  });
+  qEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { clearTimeout(qTimer); runSearch(e.target.value); }
+    if (e.key === 'Escape') { e.target.blur(); clearSearch(); }
+  });
+  document.getElementById('clr').addEventListener('click', clearSearch);
+
+  // Print
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  // Customize layout toggle
+  document.getElementById('toggleCustomize').addEventListener('click', (e) => {
+    state.customize = !state.customize;
+    document.body.classList.toggle('customizing', state.customize);
+    e.currentTarget.classList.toggle('on', state.customize);
+    toast(state.customize ? 'Customize mode on' : 'Customize mode off');
+  });
+
+  // Dark Mode Switch — repaint so the operator palette swaps variants
+  document.getElementById('darkModeSwitch').addEventListener('change', (e) => {
+    applyTheme(e.target.checked ? 'slate-dark' : 'slate-light', true);
+    render();
+  });
+
+  // Shortcuts & Hotkeys
+  document.addEventListener('keydown', (e) => {
+    const cmdkOpen = document.getElementById('cmdk').classList.contains('open');
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      cmdkOpen ? closeCmdk() : showCmdk();
+      return;
+    }
+    if (cmdkOpen) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveCmdkSelection(1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); moveCmdkSelection(-1); return; }
+      if (e.key === 'Enter') { e.preventDefault(); runCmdkSelection(); return; }
+    }
+    if (e.key === 'Escape') {
+      closeCmdk();
+      closeDrawer();
+      return;
+    }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      document.getElementById('q').focus();
+    }
+  });
+
+  document.getElementById('cmdkIn').addEventListener('input', (e) => renderCmdk(e.target.value));
+  document.getElementById('cmdkBtn').addEventListener('click', showCmdk);
+
+  // Keep segmented indicators aligned through resizes
+  let rTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(() => initSegGlide(document), 140);
+  });
+});
+
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>
