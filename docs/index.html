@@ -3862,10 +3862,25 @@ function seatsForLabel(label, air) {
   return best;
 }
 
+/* Resolve an arrivals label ("XXXX 10/11") to an operator id.
+
+   This compared the label against the raw id slug, which breaks whenever an
+   id is not simply the lower-cased trading name — a prefixed id, or one that
+   joins several words, never matches. The display name is the dependable
+   side, so both are tried and the id has any leading single-letter namespace
+   prefix stripped before comparison. */
 function progOp(label) {
   const term = (toks(label)[0] || '').toUpperCase();
+  if (!term) return null;
+  const key = term.slice(0, 4);
+
   for (const o of OPS) {
-    if (o.toUpperCase().startsWith(term.slice(0, 4)) || term.startsWith(o.toUpperCase().slice(0, 4))) return o;
+    const candidates = [opName(o), String(o).replace(/^[a-z]-/, '')];
+    for (const cand of candidates) {
+      const first = (toks(cand)[0] || '').toUpperCase();
+      if (!first) continue;
+      if (first.startsWith(key) || term.startsWith(first.slice(0, 4))) return o;
+    }
   }
   return null;
 }
